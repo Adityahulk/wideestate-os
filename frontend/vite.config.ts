@@ -147,12 +147,12 @@ export default defineConfig({
       devOptions: { enabled: false },
       includeAssets: ['favicon.svg', 'pwa/*.svg'],
       manifest: {
-        name: 'OpenConstructionERP',
-        short_name: 'OCERP',
+        name: 'WIDESTATE OS',
+        short_name: 'WIDESTATE',
         description:
-          'Open-source construction cost estimation, BIM takeoff, BOQ, tendering and field operations.',
-        theme_color: '#0284c7',
-        background_color: '#f7fbff',
+          'WIDESTATE OS by Kalman Labs — the operating system for real estate development: sell, estimate, procure, control and hand over projects from one workspace.',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
         display: 'standalone',
         orientation: 'any',
         start_url: '/',

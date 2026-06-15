@@ -30,7 +30,6 @@ import {
   FileText,
   Calendar,
   Upload,
-  ExternalLink,
   AlertTriangle,
   TrendingUp,
   Users,
@@ -38,6 +37,9 @@ import {
   CircleDashed,
   Activity,
   LayoutGrid,
+  Package,
+  Wallet,
+  Brain,
 } from 'lucide-react';
 import { Card, CardHeader, CardContent, Button, Badge, Skeleton, ActivityFeed as CrossModuleActivityFeed, EmptyState, ModuleHelpButton, PartnerLogoBadge } from '@/shared/ui';
 import { MultiCurrencyTotal } from '@/shared/ui/MultiCurrencyTotal';
@@ -1846,6 +1848,183 @@ function QuickUploadCard({ projects }: { projects?: ProjectSummary[] }) {
 
 /* ── Main Page ─────────────────────────────────────────────────────────── */
 
+function IndiaBuilderExecutiveCard({
+  projects,
+  onImportDemo,
+}: {
+  projects?: ProjectSummary[];
+  onImportDemo: () => void;
+}) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  const indiaProjects = useMemo(
+    () =>
+      (projects ?? []).filter((project) => {
+        const region = project.region?.toUpperCase();
+        const country = project.address?.country?.toLowerCase() ?? '';
+        return region === 'IN' || country.includes('india');
+      }),
+    [projects],
+  );
+
+  const stats = [
+    {
+      label: t('dashboard.india_demo.metric_pipeline', { defaultValue: 'India pipeline' }),
+      value: indiaProjects.length > 0 ? `${indiaProjects.length} live` : '2 demos',
+      note: t('dashboard.india_demo.metric_pipeline_note', {
+        defaultValue: 'Delhi CPWD + Bengaluru IT park ready',
+      }),
+    },
+    {
+      label: t('dashboard.india_demo.metric_value', { defaultValue: 'Showcase value' }),
+      value: '₹650 Cr+',
+      note: t('dashboard.india_demo.metric_value_note', {
+        defaultValue: 'BOQ, GST, procurement and approvals storyline',
+      }),
+    },
+    {
+      label: t('dashboard.india_demo.metric_standard', { defaultValue: 'Local standard' }),
+      value: 'CPWD / IS 1200',
+      note: t('dashboard.india_demo.metric_standard_note', {
+        defaultValue: 'INR rates, Indian cities and quantity rules',
+      }),
+    },
+  ];
+
+  const actions = [
+    {
+      title: t('dashboard.india_demo.action_boq', { defaultValue: 'Estimate & BOQ' }),
+      desc: t('dashboard.india_demo.action_boq_desc', {
+        defaultValue: 'Open bill of quantities, CPWD-style rates and tender pricing.',
+      }),
+      icon: FileSpreadsheet,
+      to: '/boq',
+    },
+    {
+      title: t('dashboard.india_demo.action_procurement', { defaultValue: 'Procurement Control' }),
+      desc: t('dashboard.india_demo.action_procurement_desc', {
+        defaultValue: 'Track packages, vendors, POs and material exposure.',
+      }),
+      icon: Package,
+      to: '/procurement',
+    },
+    {
+      title: t('dashboard.india_demo.action_finance', { defaultValue: 'Cash Flow & GST' }),
+      desc: t('dashboard.india_demo.action_finance_desc', {
+        defaultValue: 'Review budgets, invoices, margins and tax-aware reporting.',
+      }),
+      icon: Wallet,
+      to: '/finance',
+    },
+    {
+      title: t('dashboard.india_demo.action_ai', { defaultValue: 'AI Estimate Builder' }),
+      desc: t('dashboard.india_demo.action_ai_desc', {
+        defaultValue: 'Draft estimates from drawings, scope notes and cost databases.',
+      }),
+      icon: Brain,
+      to: '/ai-estimator',
+    },
+  ];
+
+  return (
+    <section
+      className="relative overflow-hidden rounded-2xl border border-oe-blue/15 bg-surface-primary shadow-lg animate-card-in"
+      aria-labelledby="india-builder-demo-title"
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 8% 0%, rgba(14,165,233,0.16), transparent 32%), radial-gradient(circle at 92% 8%, rgba(34,197,94,0.13), transparent 28%), linear-gradient(135deg, rgba(14,165,233,0.06), rgba(255,255,255,0))',
+        }}
+      />
+      <div className="relative grid gap-6 p-5 lg:grid-cols-[1.1fr_0.9fr] lg:p-6">
+        <div>
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <Badge variant="blue" size="sm">
+              {t('dashboard.india_demo.badge', { defaultValue: 'India Builder Demo' })}
+            </Badge>
+            <Badge variant="success" size="sm">
+              {t('dashboard.india_demo.badge2', { defaultValue: 'VPS-ready sales workspace' })}
+            </Badge>
+          </div>
+          <h2
+            id="india-builder-demo-title"
+            className="max-w-3xl text-2xl font-semibold tracking-tight text-content-primary sm:text-3xl"
+          >
+            {t('dashboard.india_demo.title', {
+              defaultValue: 'A boardroom-ready ERP cockpit for Indian real estate and construction leaders.',
+            })}
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-content-secondary">
+            {t('dashboard.india_demo.subtitle', {
+              defaultValue:
+                'Lead with a premium executive view, then drill into real BOQ, procurement, finance, BIM, site progress, RFIs and AI estimation workflows using CPWD/INR demo data.',
+            })}
+          </p>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-border-light bg-surface-elevated/80 p-4 shadow-sm"
+              >
+                <div className="text-2xs font-semibold uppercase tracking-[0.14em] text-content-tertiary">
+                  {stat.label}
+                </div>
+                <div className="mt-2 text-xl font-semibold text-content-primary">{stat.value}</div>
+                <p className="mt-1 text-xs leading-5 text-content-tertiary">{stat.note}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button variant="primary" size="md" icon={<Download size={16} />} onClick={onImportDemo}>
+              {t('dashboard.india_demo.import', { defaultValue: 'Import India demo' })}
+            </Button>
+            <Button variant="secondary" size="md" icon={<Building2 size={16} />} onClick={() => navigate('/projects')}>
+              {t('dashboard.india_demo.projects', { defaultValue: 'Open project portfolio' })}
+            </Button>
+            <Button variant="ghost" size="md" icon={<BarchartIcon />} onClick={() => navigate('/reports')}>
+              {t('dashboard.india_demo.report', { defaultValue: 'View reports' })}
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          {actions.map((action) => {
+            const Icon = action.icon;
+            return (
+              <button
+                key={action.to}
+                type="button"
+                onClick={() => navigate(action.to)}
+                className="group rounded-xl border border-border-light bg-surface-elevated/80 p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-oe-blue/35 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-oe-blue/30"
+              >
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-oe-blue-subtle text-oe-blue-text">
+                  <Icon size={18} strokeWidth={1.8} />
+                </div>
+                <div className="text-sm font-semibold text-content-primary">{action.title}</div>
+                <p className="mt-1 text-xs leading-5 text-content-tertiary">{action.desc}</p>
+                <div className="mt-3 flex items-center gap-1 text-xs font-semibold text-oe-blue-text">
+                  {t('dashboard.india_demo.open_module', { defaultValue: 'Open module' })}
+                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BarchartIcon() {
+  return <BarChart3 size={16} />;
+}
+
 export function DashboardPage() {
   // Mount the rollup provider ONCE so every wave-2 widget — and the inner
   // page's KPI ribbon / lastBoq / Analytics — reads from the same single
@@ -1866,6 +2045,7 @@ function DashboardPageInner() {
 
   const [showAllActivity, setShowAllActivity] = useState(false);
   const [customizing, setCustomizing] = useState(false);
+  const [indiaDemoOpen, setIndiaDemoOpen] = useState(false);
 
   // Single rollup-context read — every widget on this page shares this one
   // fetch via the provider mounted above. Replaces the per-project fan-out
@@ -2276,6 +2456,10 @@ function DashboardPageInner() {
           appears once per release per browser. Sits above the hero so
           the user sees release highlights before the dashboard hero. */}
       <WhatsNewCard />
+      <IndiaBuilderExecutiveCard
+        projects={projects}
+        onImportDemo={() => setIndiaDemoOpen(true)}
+      />
       {/* ─── 1. Hero · row A — greeting + primary actions ────────────────
           Compressed from the previous 6-row hero (audit 2026-05-11): the
           greeting and the 3 CTAs share a single line on desktop; row B
@@ -2372,39 +2556,13 @@ function DashboardPageInner() {
 
       {/* ─── 2. Hero · row B — thin meta-strip ───────────────────────── */}
       <div className="flex items-center flex-wrap gap-x-4 gap-y-2 pl-2 animate-stagger-in" style={{ animationDelay: '140ms' }}>
-        {/* DDC attribution — slim inline link with tiny logo */}
-        <a
-          href="https://datadrivenconstruction.io/?utm_source=erp"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/ddc inline-flex items-center gap-1.5 text-[11px] text-content-tertiary hover:text-content-secondary transition-colors"
-        >
-          <img
-            src="/brand/ddc-logo.webp"
-            alt="DataDrivenConstruction"
-            className="h-3.5 w-auto opacity-60 group-hover/ddc:opacity-100 transition-opacity"
-          />
+        {/* Product attribution — minimal, hueless */}
+        <span className="inline-flex items-center gap-1.5 text-[11px] text-content-tertiary">
+          <span className="font-semibold tracking-tight text-content-secondary">WIDESTATE OS</span>
           <span className="hidden sm:inline">
-            {t('dashboard.developed_by_short', { defaultValue: 'by DataDrivenConstruction' })}
+            {t('dashboard.developed_by_short', { defaultValue: 'by Kalman Labs' })}
           </span>
-        </a>
-
-        <span aria-hidden className="h-3 w-px bg-border-light" />
-
-        {/* Open-source pill — slimmer (was a heavy gradient card) */}
-        <a
-          href="https://github.com/datadrivenconstruction/OpenConstructionERP"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/oss inline-flex items-center gap-2 text-xs font-medium text-content-secondary hover:text-content-primary transition-colors"
-        >
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span>{t('dashboard.open_source_badge', { defaultValue: 'Open-source construction ERP' })}</span>
-          <ExternalLink size={11} className="text-content-quaternary group-hover/oss:text-oe-blue transition-colors" />
-        </a>
+        </span>
 
         <span aria-hidden className="h-3 w-px bg-border-light" />
 
@@ -2436,6 +2594,7 @@ function DashboardPageInner() {
         const node = widgetNodes[id];
         return node ? <Fragment key={id}>{node}</Fragment> : null;
       })}
+      <ImportDemoModal open={indiaDemoOpen} onClose={() => setIndiaDemoOpen(false)} />
     </div>
     </DashboardRollupProvider>
   );

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
-  Eye, EyeOff, Mail, Lock, Globe, ChevronDown, X, Github, Users, ArrowUpRight, Pencil,
+  Eye, EyeOff, Mail, Lock, Globe, ChevronDown, X, Pencil,
   ShieldCheck, Zap, Brain,
   FileSpreadsheet, CalendarClock, TrendingUp, Boxes, Database,
   BarChart3, Upload, FileCheck,
@@ -226,8 +226,8 @@ export function LoginPage() {
   };
 
   const demoAccounts = [
-    { email: 'demo@openconstructionerp.com', name: 'Admin', role: t('auth.demo_role_admin', 'Administrator'), color: 'bg-blue-500', letter: 'A' },
-    { email: 'manager@openconstructionerp.com', name: 'Thomas Müller', role: t('auth.demo_role_manager', 'Manager'), color: 'bg-[#7cd0ff]', letter: 'M' },
+    { email: 'demo@openconstructionerp.com', name: 'Aarav Mehta', role: t('auth.demo_role_admin', 'Builder CXO demo'), color: 'bg-blue-500', letter: 'A' },
+    { email: 'manager@openconstructionerp.com', name: 'Priya Rao', role: t('auth.demo_role_manager', 'Project controls manager'), color: 'bg-[#7cd0ff]', letter: 'P' },
   ];
 
   const handleDemoLogin = async (demoEmail: string) => {
@@ -361,7 +361,7 @@ export function LoginPage() {
           -webkit-backdrop-filter: blur(28px) saturate(180%);
           border: 1px solid rgba(255, 255, 255, 0.85);
           box-shadow:
-            0 36px 80px -28px rgba(14, 165, 233, 0.30),
+            0 36px 80px -28px rgba(15, 17, 23, 0.18),
             0 14px 36px -12px rgba(15, 23, 42, 0.12),
             0 2px 6px -1px rgba(15, 23, 42, 0.06),
             inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -372,7 +372,7 @@ export function LoginPage() {
             linear-gradient(135deg, rgba(22, 26, 36, 0.78) 0%, rgba(15, 17, 23, 0.66) 100%);
           border-color: transparent;
           box-shadow:
-            0 30px 80px -24px rgba(14, 165, 233, 0.35),
+            0 30px 80px -24px rgba(0, 0, 0, 0.6),
             0 12px 40px -12px rgba(0, 0, 0, 0.55),
             0 2px 6px -2px rgba(0, 0, 0, 0.4);
         }
@@ -383,13 +383,13 @@ export function LoginPage() {
           border-radius: inherit;
           pointer-events: none;
           background:
-            radial-gradient(120% 80% at 0% 0%, rgba(14, 165, 233, 0.05), transparent 65%);
+            radial-gradient(120% 80% at 0% 0%, rgba(15, 17, 23, 0.04), transparent 65%);
           mix-blend-mode: soft-light;
         }
         .dark .login-glass-pro::after {
           background:
-            radial-gradient(120% 80% at 0% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
-            radial-gradient(120% 80% at 100% 100%, rgba(139, 92, 246, 0.16), transparent 60%);
+            radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+            radial-gradient(120% 80% at 100% 100%, rgba(255, 255, 255, 0.04), transparent 60%);
           mix-blend-mode: screen;
         }
         @keyframes login-orb-drift-a {
@@ -413,17 +413,17 @@ export function LoginPage() {
       `}</style>
 
       {/* ── Ambient mesh blobs (LEFT half only) ─────────────────────────
-          Restrained palette - single faint sky blob behind the marketing
-          column so the headline / stats sit on a near-white field.
-          Dark mode keeps the original richer blob set for depth. */}
+          Minimal, hueless palette - a single faint graphite wash behind
+          the marketing column so the headline / stats sit on a clean
+          near-white field. Dark mode lifts a soft white glow for depth. */}
       <div className="absolute inset-y-0 left-0 right-1/2 z-0 pointer-events-none overflow-hidden hidden lg:block">
-        <div className="absolute top-[-12%] left-[-6%] w-[520px] h-[520px] rounded-full bg-sky-300/10 dark:bg-oe-blue/35 blur-[120px] animate-blob-slow-1 mix-blend-screen" />
-        <div className="absolute bottom-[-18%] right-[2%] w-[400px] h-[400px] rounded-full bg-cyan-200/8 dark:bg-violet-500/35 blur-[110px] animate-blob-slow-4 mix-blend-screen hidden dark:block" />
+        <div className="absolute top-[-12%] left-[-6%] w-[520px] h-[520px] rounded-full bg-slate-300/12 dark:bg-white/[0.06] blur-[120px] animate-blob-slow-1" />
+        <div className="absolute bottom-[-18%] right-[2%] w-[400px] h-[400px] rounded-full bg-slate-200/10 dark:bg-white/[0.04] blur-[110px] animate-blob-slow-4 hidden dark:block" />
       </div>
 
       {/* Mobile-only ambient blobs (single column layout) */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden lg:hidden">
-        <div className="absolute top-[-12%] left-[-6%] w-[520px] h-[520px] rounded-full bg-sky-300/12 dark:bg-oe-blue/35 blur-[110px] animate-blob-slow-1 mix-blend-screen" />
+        <div className="absolute top-[-12%] left-[-6%] w-[520px] h-[520px] rounded-full bg-slate-300/12 dark:bg-white/[0.06] blur-[110px] animate-blob-slow-1" />
       </div>
 
       {/* Theme + Language - top right (enlarged for /login so discoverable). */}
@@ -478,21 +478,20 @@ export function LoginPage() {
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 90% 70% at 70% 25%, rgba(14,165,233,0.16), transparent 65%),' +
-                'radial-gradient(ellipse 80% 60% at 25% 85%, rgba(56,189,248,0.12), transparent 65%),' +
-                'radial-gradient(ellipse 60% 50% at 90% 75%, rgba(125,211,252,0.10), transparent 65%)',
+                'radial-gradient(ellipse 90% 70% at 70% 25%, rgba(15,17,23,0.05), transparent 65%),' +
+                'radial-gradient(ellipse 80% 60% at 25% 85%, rgba(15,17,23,0.035), transparent 65%)',
             }}
           />
           <div
             className="absolute inset-0 hidden dark:block"
             style={{
               background:
-                'radial-gradient(ellipse 80% 60% at 70% 20%, rgba(14,165,233,0.22), transparent 60%),' +
-                'radial-gradient(ellipse 70% 60% at 30% 90%, rgba(139,92,246,0.18), transparent 60%)',
+                'radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255,255,255,0.06), transparent 60%),' +
+                'radial-gradient(ellipse 70% 60% at 30% 90%, rgba(255,255,255,0.04), transparent 60%)',
             }}
           />
-          <div className="absolute top-[8%] right-[8%] w-[420px] h-[420px] rounded-full bg-sky-300/45 dark:bg-sky-500/35 blur-[100px] login-orb-a" />
-          <div className="absolute bottom-[6%] left-[10%] w-[360px] h-[360px] rounded-full bg-cyan-200/40 dark:bg-violet-500/30 blur-[100px] login-orb-b" />
+          <div className="absolute top-[8%] right-[8%] w-[420px] h-[420px] rounded-full bg-slate-300/30 dark:bg-white/[0.05] blur-[100px] login-orb-a" />
+          <div className="absolute bottom-[6%] left-[10%] w-[360px] h-[360px] rounded-full bg-slate-200/30 dark:bg-white/[0.04] blur-[100px] login-orb-b" />
           <div className="absolute top-[42%] right-[34%] w-[280px] h-[280px] rounded-full bg-white/55 dark:bg-white/0 blur-[80px] login-orb-c" />
           <div
             className="absolute inset-0 opacity-[0.04] dark:opacity-[0.07] mix-blend-overlay"
@@ -505,41 +504,39 @@ export function LoginPage() {
 
         {/* Eyebrow pill */}
         <div className="mb-5 animate-stagger-in" style={{ animationDelay: '0ms' }}>
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/[0.08] dark:bg-emerald-400/[0.1] px-3.5 py-1.5">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border-light bg-surface-elevated/70 px-3.5 py-1.5 backdrop-blur-sm">
             <span className="relative flex h-[6px] w-[6px]">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex rounded-full h-[6px] w-[6px] bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-content-primary opacity-30" />
+              <span className="relative inline-flex rounded-full h-[6px] w-[6px] bg-content-primary" />
             </span>
-            <span className="text-[11px] font-medium tracking-[0.04em] text-emerald-700 dark:text-emerald-300">Open Source</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-content-secondary">
+              {t('login.eyebrow', { defaultValue: 'WIDESTATE OS · by Kalman Labs' })}
+            </span>
           </span>
         </div>
 
         {/* Marketing headline - kept as h2 because the form panel below has the
             authoritative h1 (visually hidden, always present in DOM). */}
-        <h2 className="text-[32px] xl:text-[36px] font-semibold text-content-primary leading-[1.08] tracking-[-0.025em] animate-stagger-in" style={{ animationDelay: '60ms' }}>
-          {t('login.hero_h_a', { defaultValue: 'The' })}{' '}
-          <span className="bg-gradient-to-r from-oe-blue to-sky-500 bg-clip-text text-transparent">#1</span>{' '}
-          {t('login.hero_h_b', { defaultValue: 'open-source workspace for' })}
+        <h2 className="text-[34px] xl:text-[40px] font-semibold text-content-primary leading-[1.06] tracking-[-0.03em] animate-stagger-in" style={{ animationDelay: '60ms' }}>
+          {t('login.hero_h_a', { defaultValue: 'The operating system for' })}
           <br />
-          <span className="bg-gradient-to-r from-oe-blue to-sky-500 bg-clip-text text-transparent">
-            {t('login.hero_h_c', { defaultValue: 'construction project management' })}
-          </span>
+          {t('login.hero_h_b', { defaultValue: 'real estate development' })}
         </h2>
 
         {/* Subhead */}
-        <p className="mt-5 text-[17px] text-content-secondary/70 leading-[1.65] tracking-[-0.008em] max-w-[420px] animate-stagger-in" style={{ animationDelay: '120ms' }}>
-          {t('login.hero_desc', { defaultValue: 'Plan, estimate, schedule, tender - every step of a project on one professional platform.' })}
+        <p className="mt-5 text-[17px] text-content-secondary/80 leading-[1.65] tracking-[-0.008em] max-w-[440px] animate-stagger-in" style={{ animationDelay: '120ms' }}>
+          {t('login.hero_desc', { defaultValue: 'Sell, estimate, procure, control and hand over projects from one calm, unified workspace. Built for Indian real estate with native INR, CPWD and GST-aware reporting.' })}
         </p>
 
         {/* Stats row */}
         <div className="mt-5 flex items-center gap-5 animate-stagger-in" style={{ animationDelay: '180ms' }}>
           {[
+            { value: '₹', label: t('login.stat_inr', { defaultValue: 'INR native' }) },
+            { value: 'CPWD', label: t('login.stat_cpwd', { defaultValue: 'DSR ready' }) },
+            { value: 'GST', label: t('login.stat_gst', { defaultValue: 'tax aware' }) },
             { value: '55K+', label: t('login.stat_costs', { defaultValue: 'cost items' }) },
-            { value: '24', label: t('login.stat_langs', { defaultValue: 'languages' }) },
-            { value: '48', label: t('login.stat_regions', { defaultValue: 'regions' }) },
-            { value: '6', label: t('login.stat_cad', { defaultValue: 'CAD formats' }) },
             { value: '100+', label: t('login.stat_modules', { defaultValue: 'modules' }) },
-            { value: '12', label: t('login.stat_sections', { defaultValue: 'sections' }) },
+            { value: 'VPS', label: t('login.stat_vps', { defaultValue: 'cloud ready' }) },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <div className="text-[22px] font-semibold text-content-primary tracking-tight">{s.value}</div>
@@ -609,17 +606,17 @@ export function LoginPage() {
                     animationFillMode: 'both',
                     clipPath: 'polygon(50% 2%, 100% 26%, 100% 74%, 50% 98%, 0% 74%, 0% 26%)',
                     background: isAccent
-                      ? 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 65%, #0369a1 100%)'
-                      : 'linear-gradient(180deg, rgba(255,255,255,0.97), rgba(244,250,255,0.82))',
+                      ? 'linear-gradient(135deg, #2b2b30 0%, #18181b 65%, #0a0a0c 100%)'
+                      : 'linear-gradient(180deg, rgba(255,255,255,0.97), rgba(245,245,247,0.85))',
                     boxShadow: isAccent
-                      ? '0 18px 32px -12px rgba(14,165,233,0.55), inset 0 1px 0 rgba(255,255,255,0.35)'
-                      : '0 8px 18px -8px rgba(15,23,42,0.10), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(14,165,233,0.06)',
+                      ? '0 18px 32px -12px rgba(15,17,23,0.40), inset 0 1px 0 rgba(255,255,255,0.18)'
+                      : '0 8px 18px -8px rgba(15,23,42,0.10), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(15,17,23,0.05)',
                   }}
                 >
                   <Icon
                     size={isAccent ? 22 : 18}
                     strokeWidth={isAccent ? 2 : 1.65}
-                    className={isAccent ? '' : 'text-oe-blue'}
+                    className={isAccent ? '' : 'text-content-primary'}
                   />
                   <span
                     className={`mt-[5px] text-[10px] font-semibold tracking-[-0.01em] ${
@@ -640,15 +637,15 @@ export function LoginPage() {
             after the honeycomb. */}
         <div className="mt-2 flex flex-wrap items-start gap-x-5 gap-y-2 animate-stagger-in" style={{ animationDelay: '320ms' }}>
           {[
-            { icon: ShieldCheck, title: t('login.feat_local_title', { defaultValue: 'Your data, your machine' }), desc: t('login.feat_local', { defaultValue: 'Nothing leaves your computer. Full ownership,\nzero cloud dependency.' }) },
-            { icon: Brain,       title: t('login.feat_ai_title',    { defaultValue: 'AI-assisted, human-confirmed' }), desc: t('login.feat_ai',    { defaultValue: 'Smart suggestions with confidence scores. You always have the final say.' }) },
+            { icon: ShieldCheck, title: t('login.feat_local_title', { defaultValue: 'Enterprise control' }), desc: t('login.feat_local', { defaultValue: 'Run on your own cloud with Postgres, backups, audit trails and granular roles.' }) },
+            { icon: Brain,       title: t('login.feat_ai_title',    { defaultValue: 'Executive visibility' }), desc: t('login.feat_ai',    { defaultValue: 'Boardroom dashboards connect directly to BOQ, procurement, BIM and project controls.' }) },
           ].map((feat) => {
             const Icon = feat.icon;
             return (
               <div key={feat.title} className="relative pl-4 max-w-[210px]">
-                <span aria-hidden className="absolute left-0 top-1 h-[14px] w-[2px] rounded-full bg-gradient-to-b from-oe-blue to-sky-500/60" />
+                <span aria-hidden className="absolute left-0 top-1 h-[14px] w-[2px] rounded-full bg-content-primary/70" />
                 <div className="flex items-center gap-1.5">
-                  <Icon size={13} strokeWidth={1.8} className="text-oe-blue/85" />
+                  <Icon size={13} strokeWidth={1.8} className="text-content-primary/85" />
                   <span className="text-[12.5px] font-semibold tracking-[-0.01em] text-content-primary leading-tight">
                     {feat.title}
                   </span>
@@ -663,11 +660,12 @@ export function LoginPage() {
 
         {/* Footer */}
         <div className="mt-4 space-y-1 animate-stagger-in" style={{ animationDelay: '380ms' }}>
-          <div className="flex items-center gap-2 text-[11px] text-content-quaternary/60">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" className="opacity-40"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            <a href="/api/source" target="_blank" rel="noopener noreferrer" className="hover:text-content-tertiary transition-colors">AGPL-3.0</a>
+          <div className="flex items-center gap-2.5 text-[11px] text-content-quaternary/70">
+            <span className="font-semibold tracking-tight text-content-tertiary">Kalman Labs</span>
             <span className="opacity-30">&middot;</span>
-            <a href="https://OpenConstructionERP.com" target="_blank" rel="noopener noreferrer" className="hover:text-content-tertiary transition-colors">OpenConstructionERP.com</a>
+            <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer" className="hover:text-content-tertiary transition-colors">{t('login.footer_privacy', { defaultValue: 'Privacy' })}</a>
+            <span className="opacity-30">&middot;</span>
+            <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="hover:text-content-tertiary transition-colors">{t('login.footer_terms', { defaultValue: 'Terms' })}</a>
           </div>
         </div>
       </div>
@@ -718,27 +716,34 @@ export function LoginPage() {
                       {brandName}
                     </span>
                   )}
-                  {/* "by OpenConstructionERP" - subordinate attribution that
-                      stays visible (AGPL-3.0). Mirrors CustomBranding.tsx. */}
+                  {/* "Powered by WIDESTATE OS" - subordinate attribution
+                      that stays visible under a tenant's own brand. */}
                   <span
                     className="mt-2 block text-[11px] leading-none text-content-tertiary"
                     style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", letterSpacing: '0.02em' }}
                   >
-                    by{' '}
-                    <span className="font-semibold tracking-tight">
-                      Open<span className="text-oe-blue/80">Construction</span>
-                      <span className="text-content-quaternary">ERP</span>
+                    {t('branding.powered_by', { defaultValue: 'Powered by' })}{' '}
+                    <span className="font-semibold tracking-tight text-content-secondary">
+                      WIDESTATE <span className="text-content-quaternary">OS</span>
                     </span>
                   </span>
                 </div>
               ) : (
-                <div className="flex items-center gap-2.5">
-                  <Logo size="md" animate />
-                  <span
-                    className="text-2xl font-extrabold text-content-primary whitespace-nowrap"
-                    style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", letterSpacing: '-0.02em' }}
-                  >
-                    Open<span className="text-oe-blue">Construction</span><span className="text-content-quaternary font-semibold">ERP</span>
+                <div className="flex items-center gap-3">
+                  <Logo size="lg" animate />
+                  <span className="flex flex-col">
+                    <span
+                      className="text-2xl font-extrabold text-content-primary whitespace-nowrap leading-none"
+                      style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", letterSpacing: '-0.01em' }}
+                    >
+                      WIDESTATE <span className="text-content-quaternary font-bold">OS</span>
+                    </span>
+                    <span
+                      className="mt-1.5 text-[10px] font-medium uppercase leading-none text-content-tertiary"
+                      style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", letterSpacing: '0.14em' }}
+                    >
+                      {t('login.by_kalman', { defaultValue: 'by Kalman Labs' })}
+                    </span>
                   </span>
                 </div>
               )}
@@ -756,22 +761,19 @@ export function LoginPage() {
               </button>
             </div>
             <p className="mt-2 text-sm text-content-tertiary">
-              {t('login.workspace_tagline', { defaultValue: 'Professional construction project workspace' })}
+              {t('login.workspace_tagline', { defaultValue: 'India-ready real estate operations platform' })}
             </p>
           </div>
 
-          {/* Open-source banner (mobile) */}
+          {/* Product line (mobile) - replaces the marketing hero that is
+              hidden on small screens. Minimal, hueless. */}
           <div className="lg:hidden mb-4 animate-stagger-in" style={{ animationDelay: '100ms' }}>
-            <div className="rounded-xl bg-gradient-to-r from-oe-blue/10 via-violet-500/10 to-emerald-500/10 border border-oe-blue/20 px-4 py-3 text-center">
-              <div className="flex items-center justify-center gap-1.5 mb-1">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Open Source</span>
-              </div>
-              <p className="text-sm font-bold bg-gradient-to-r from-oe-blue via-violet-600 to-emerald-600 bg-clip-text text-transparent">
-                {t('login.open_source_badge', { defaultValue: 'The #1 Open-Source Construction ERP' })}
+            <div className="rounded-xl border border-border-light bg-surface-secondary/50 px-4 py-3 text-center">
+              <p className="text-sm font-semibold text-content-primary">
+                {t('login.mobile_headline', { defaultValue: 'The operating system for real estate development' })}
+              </p>
+              <p className="mt-1 text-[11px] text-content-tertiary">
+                {t('login.mobile_sub', { defaultValue: 'Sell, estimate, procure, control and hand over - in one workspace.' })}
               </p>
             </div>
           </div>
@@ -872,7 +874,7 @@ export function LoginPage() {
                 className="flex w-full items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-oe-blue hover:bg-oe-blue/[0.04] transition-all"
               >
                 <Zap size={14} className="text-oe-blue" />
-                <span>{t('auth.try_demo', { defaultValue: 'Try demo (no signup)' })}</span>
+                <span>{t('auth.try_demo', { defaultValue: 'Explore live demo' })}</span>
                 <ChevronDown size={14} className={`text-oe-blue/70 transition-transform duration-200 ${demoOpen ? 'rotate-180' : ''}`} />
               </button>
 
@@ -895,7 +897,7 @@ export function LoginPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-[13px] font-semibold text-content-primary">{acct.name}</div>
-                        <div className="text-[11px] text-content-tertiary dark:text-content-secondary truncate">{acct.email} · {acct.role}</div>
+                        <div className="text-[11px] text-content-tertiary dark:text-content-secondary truncate">{acct.role}</div>
                       </div>
                       <ChevronDown size={15} className="text-content-quaternary -rotate-90 group-hover:text-oe-blue transition-colors shrink-0" />
                     </button>
@@ -905,65 +907,19 @@ export function LoginPage() {
             </div>
           </div>
 
-          {/* GitHub + Community - two primary entry points for the
-              open-source project (replaces the old single "Learn more"
-              link). Premium two-line cards with a tinted icon badge:
-              graphite for the source repo, oe-blue gradient for the
-              community hub. Mirrors the page's login-glass-pro language. */}
-          <div className="mt-4 grid grid-cols-2 gap-3 animate-stagger-in" style={{ animationDelay: '520ms' }}>
-            <a
-              href="https://github.com/datadrivenconstruction/OpenConstructionERP"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t('login.github', { defaultValue: 'GitHub' })} - ${t('login.github_sub', { defaultValue: 'Source code' })}`}
-              className="group relative flex items-center gap-3 overflow-hidden rounded-xl border border-border-light/70 dark:border-white/15 bg-white/75 dark:bg-white/[0.07] backdrop-blur-sm px-3.5 py-3 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 dark:hover:bg-white/[0.12] dark:hover:border-white/25 hover:border-content-primary/25 hover:shadow-lg"
+          {/* Minimal footer - learn more about the product (opens the
+              in-page About panel) plus the Kalman Labs attribution. No
+              external repo / community links. */}
+          <div className="mt-4 flex items-center justify-center gap-3 text-2xs text-content-quaternary animate-stagger-in" style={{ animationDelay: '520ms' }}>
+            <button
+              type="button"
+              onClick={() => setShowInfo(true)}
+              className="font-medium text-content-tertiary hover:text-content-primary transition-colors"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-content-primary/[0.06] dark:bg-white/10 text-content-primary transition-colors group-hover:bg-content-primary/10 dark:group-hover:bg-white/15">
-                <Github size={17} strokeWidth={1.9} />
-              </span>
-              <span className="min-w-0 flex-1 leading-tight">
-                <span className="block text-[13px] font-semibold text-content-primary">
-                  {t('login.github', { defaultValue: 'GitHub' })}
-                </span>
-                <span className="block truncate text-[11px] text-content-tertiary dark:text-content-secondary">
-                  {t('login.github_sub', { defaultValue: 'Source code' })}
-                </span>
-              </span>
-              <ArrowUpRight
-                size={15}
-                className="shrink-0 text-content-quaternary dark:text-content-tertiary transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-content-secondary"
-              />
-            </a>
-            <a
-              href="https://t.me/datadrivenconstruction"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t('login.community', { defaultValue: 'Community' })} - ${t('login.community_sub', { defaultValue: 'Get help & discuss' })}`}
-              className="group relative flex items-center gap-3 overflow-hidden rounded-xl border border-border-light/70 dark:border-white/15 bg-white/75 dark:bg-white/[0.07] backdrop-blur-sm px-3.5 py-3 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 dark:hover:bg-white/[0.12] dark:hover:border-white/25 hover:border-content-primary/25 hover:shadow-lg"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-content-primary/[0.06] dark:bg-white/10 text-content-primary transition-colors group-hover:bg-content-primary/10 dark:group-hover:bg-white/15">
-                <Users size={17} strokeWidth={1.9} />
-              </span>
-              <span className="min-w-0 flex-1 leading-tight">
-                <span className="block text-[13px] font-semibold text-content-primary">
-                  {t('login.community', { defaultValue: 'Community' })}
-                </span>
-                <span className="block truncate text-[11px] text-content-tertiary dark:text-content-secondary">
-                  {t('login.community_sub', { defaultValue: 'Get help & discuss' })}
-                </span>
-              </span>
-              <ArrowUpRight
-                size={15}
-                className="shrink-0 text-content-quaternary dark:text-content-tertiary transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-content-secondary"
-              />
-            </a>
-          </div>
-          <div className="lg:hidden mt-2 text-center text-2xs text-content-quaternary">
-            <div className="flex items-center justify-center gap-3">
-              <a href="https://OpenConstructionERP.com" target="_blank" rel="noopener noreferrer" className="hover:text-content-secondary transition-colors">OpenConstructionERP.com</a>
-              <span>·</span>
-              <a href="https://github.com/datadrivenconstruction/OpenConstructionERP" target="_blank" rel="noopener noreferrer" className="hover:text-content-secondary transition-colors">GitHub</a>
-            </div>
+              {t('login.about_product', { defaultValue: 'About WIDESTATE OS' })}
+            </button>
+            <span className="opacity-40">·</span>
+            <span>{t('login.company_line', { defaultValue: 'A Kalman Labs product' })}</span>
           </div>
         </div>
       </div>
@@ -986,15 +942,15 @@ export function LoginPage() {
 
             {/* Header */}
             <div className="px-6 pt-5 pb-4 border-b border-border-light clear-both">
-              <LogoWithText size="sm" className="mb-3" />
+              <LogoWithText size="sm" subtitle className="mb-3" />
               <h3 className="text-base font-bold text-content-primary mb-2">
-                {t('about.title', 'Professional construction cost estimation - free and open source')}
+                {t('about.title', 'The operating system for real estate development')}
               </h3>
               <p className="text-[13px] text-content-secondary leading-relaxed">
-                {t('about.intro', 'OpenConstructionERP is a modern platform for construction cost management. It covers the full estimation workflow - from creating a bill of quantities to tendering and bid comparison. Designed for professionals worldwide, it supports international standards and works in 24 languages.')}
+                {t('about.intro', 'WIDESTATE OS is a unified platform for real estate and construction operations. It covers the full project lifecycle - from sales and estimation to procurement, cost control, and handover - in one calm, premium workspace.')}
               </p>
               <p className="mt-2 text-[13px] text-content-secondary leading-relaxed">
-                {t('about.intro2', 'Unlike traditional commercial solutions, OpenConstructionERP runs entirely on your computer. Your project data never leaves your machine - you have full ownership and control. The source code is open and auditable, so you always know exactly what the software does.')}
+                {t('about.intro2', 'Built for Indian developers and builders with native INR, CPWD and GST-aware reporting, WIDESTATE OS runs on your own infrastructure with full data ownership, audit trails and granular access control.')}
               </p>
             </div>
 
@@ -1005,14 +961,14 @@ export function LoginPage() {
               </h3>
               <div className="grid grid-cols-2 gap-2.5">
                 {[
-                  { icon: FileSpreadsheet, color: 'text-emerald-500 bg-emerald-500/10', title: t('about.cap.boq', 'Bill of Quantities'), desc: t('about.cap.boq_desc', 'Create detailed BOQ with hierarchical sections, positions, assemblies, markups (overhead, profit, VAT), and automatic totals. Works with regional classification systems or your own custom schema.') },
-                  { icon: Database, color: 'text-blue-500 bg-blue-500/10', title: t('about.cap.costs', 'Cost Databases'), desc: t('about.cap.costs_desc', '55,000+ cost items across 48 regional databases worldwide. Add your own rates, import from Excel, or build a custom database from scratch.') },
-                  { icon: CalendarClock, color: 'text-amber-500 bg-amber-500/10', title: t('about.cap.schedule', '4D Scheduling'), desc: t('about.cap.schedule_desc', 'Create project schedules with CPM critical path calculation, interactive Gantt charts, Monte Carlo risk analysis, resource assignment, and auto-generation of activities from your BOQ.') },
-                  { icon: TrendingUp, color: 'text-violet-500 bg-violet-500/10', title: t('about.cap.costmodel', '5D Cost Model'), desc: t('about.cap.costmodel_desc', 'Track budgets over time with Earned Value Management (SPI, CPI), S-curve visualization, cash flow projections, cost snapshots, and what-if scenario modeling for informed decision-making.') },
-                  { icon: Boxes, color: 'text-rose-500 bg-rose-500/10', title: t('about.cap.catalog', 'Resource Catalog'), desc: t('about.cap.catalog_desc', '7,000+ resources - materials, equipment, labor, operators, and utilities. Build reusable assemblies (composite rates) from catalog items and apply them directly to BOQ positions.') },
-                  { icon: BarChart3, color: 'text-cyan-500 bg-cyan-500/10', title: t('about.cap.tendering', 'Tendering & Bids'), desc: t('about.cap.tendering_desc', 'Create tender packages with scope and positions, distribute to subcontractors, collect and compare bids side-by-side in a price mirror, and make award decisions based on data.') },
-                  { icon: Upload, color: 'text-orange-500 bg-orange-500/10', title: t('about.cap.import', 'Import & Export'), desc: t('about.cap.import_desc', 'Full support for GAEB XML (X83), Excel, and CSV import/export. Generate professional PDF reports. Seamlessly integrate with your existing tools and workflows.') },
-                  { icon: FileCheck, color: 'text-teal-500 bg-teal-500/10', title: t('about.cap.validation', 'Quality Validation'), desc: t('about.cap.validation_desc', 'Built-in quality engine automatically checks for missing quantities, zero prices, duplicate positions, classification compliance, and rate anomalies - with a traffic-light dashboard.') },
+                  { icon: FileSpreadsheet, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.boq', 'Bill of Quantities'), desc: t('about.cap.boq_desc', 'Create detailed BOQ with hierarchical sections, positions, assemblies, markups (overhead, profit, VAT), and automatic totals. Works with regional classification systems or your own custom schema.') },
+                  { icon: Database, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.costs', 'Cost Databases'), desc: t('about.cap.costs_desc', '55,000+ cost items across regional databases. Add your own rates, import from Excel, or build a custom database from scratch.') },
+                  { icon: CalendarClock, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.schedule', '4D Scheduling'), desc: t('about.cap.schedule_desc', 'Create project schedules with CPM critical path calculation, interactive Gantt charts, Monte Carlo risk analysis, resource assignment, and auto-generation of activities from your BOQ.') },
+                  { icon: TrendingUp, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.costmodel', '5D Cost Model'), desc: t('about.cap.costmodel_desc', 'Track budgets over time with Earned Value Management (SPI, CPI), S-curve visualization, cash flow projections, cost snapshots, and what-if scenario modeling for informed decision-making.') },
+                  { icon: Boxes, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.catalog', 'Resource Catalog'), desc: t('about.cap.catalog_desc', '7,000+ resources - materials, equipment, labor, operators, and utilities. Build reusable assemblies (composite rates) from catalog items and apply them directly to BOQ positions.') },
+                  { icon: BarChart3, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.tendering', 'Tendering & Bids'), desc: t('about.cap.tendering_desc', 'Create tender packages with scope and positions, distribute to subcontractors, collect and compare bids side-by-side in a price mirror, and make award decisions based on data.') },
+                  { icon: Upload, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.import', 'Import & Export'), desc: t('about.cap.import_desc', 'Full support for GAEB XML (X83), Excel, and CSV import/export. Generate professional PDF reports. Seamlessly integrate with your existing tools and workflows.') },
+                  { icon: FileCheck, color: 'text-content-secondary bg-surface-secondary', title: t('about.cap.validation', 'Quality Validation'), desc: t('about.cap.validation_desc', 'Built-in quality engine automatically checks for missing quantities, zero prices, duplicate positions, classification compliance, and rate anomalies - with a traffic-light dashboard.') },
                 ].map((cap, idx) => {
                   const Icon = cap.icon;
                   return (
@@ -1030,15 +986,15 @@ export function LoginPage() {
               </div>
             </div>
 
-            {/* Why open source */}
+            {/* Why teams choose WIDESTATE OS */}
             <div className="px-6 py-4 border-t border-border-light">
               <h3 className="text-sm font-semibold text-content-primary mb-2">
-                {t('about.why_title', 'Why open source matters')}
+                {t('about.why_title', 'Why teams choose WIDESTATE OS')}
               </h3>
               <div className="space-y-2 text-[13px] text-content-secondary leading-relaxed">
-                <p>{t('about.why_1', 'Construction cost data is one of the most valuable assets a company owns. With proprietary software, your data is often locked inside formats you cannot control. If the vendor raises prices, changes terms, or discontinues the product - you may lose access to years of work.')}</p>
-                <p>{t('about.why_2', 'OpenConstructionERP takes a different approach. Your data is stored in open formats (SQLite, JSON, CSV) on your own hardware. You can export everything at any time. The source code is publicly auditable under AGPL-3.0, so there are no hidden data transfers, no telemetry, and no surprises.')}</p>
-                <p>{t('about.why_3', 'The platform is modular - install only what you need. Community modules extend functionality without bloating the core. And because it runs locally, it works offline and performs fast even with large projects.')}</p>
+                <p>{t('about.why_1', 'Real estate data is one of the most valuable assets a developer owns. WIDESTATE OS keeps sales, estimation, procurement and cost control connected in one system, so nothing is lost across spreadsheets and disconnected tools.')}</p>
+                <p>{t('about.why_2', 'It runs on your own infrastructure with Postgres, automated backups and complete audit trails. Your project data stays under your control, with granular roles deciding exactly who can see and change what.')}</p>
+                <p>{t('about.why_3', 'The platform is modular - enable only what each team needs. Executive dashboards connect directly to live operations, so leadership always sees the real picture without manual reporting.')}</p>
               </div>
             </div>
 
@@ -1048,7 +1004,7 @@ export function LoginPage() {
                 {t('about.who_title', 'Who is it for')}
               </h3>
               <p className="text-[13px] text-content-secondary leading-relaxed mb-3">
-                {t('about.who_desc', 'OpenConstructionERP is designed for anyone involved in construction cost management - whether you work on residential projects or large-scale infrastructure, in-house or as a consultant.')}
+                {t('about.who_desc', 'WIDESTATE OS is built for real estate developers and construction teams - from residential projects to large-scale infrastructure, whether in-house or working with partners.')}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -1078,9 +1034,9 @@ export function LoginPage() {
               <div className="grid grid-cols-4 gap-3 text-center">
                 {[
                   { value: '55,719', label: t('about.stat.costs', 'Cost items') },
-                  { value: '48', label: t('about.stat.regions', 'Regional databases') },
+                  { value: '100+', label: t('about.stat.modules', 'Modules') },
                   { value: '24', label: t('about.stat.languages', 'Languages') },
-                  { value: '100%', label: t('about.stat.free', 'Free & open source') },
+                  { value: 'INR', label: t('about.stat.india', 'India-ready') },
                 ].map((stat) => (
                   <div key={stat.label} className="rounded-lg bg-surface-secondary/50 py-2.5">
                     <div className="text-lg font-bold text-oe-blue">{stat.value}</div>
@@ -1096,16 +1052,16 @@ export function LoginPage() {
                 {t('about.ai_title', 'About AI features')}
               </h3>
               <p className="text-[13px] text-content-secondary leading-relaxed">
-                {t('about.ai_desc', 'OpenConstructionERP includes optional AI-powered tools - quick estimation from text descriptions, smart cost suggestions, and BOQ chat assistant. These features require an API key from a provider of your choice (Anthropic, OpenAI, Google). AI is always opt-in: it only activates when you configure it, and you decide what data to send. Without an API key, all other features work fully offline.')}
+                {t('about.ai_desc', 'WIDESTATE OS includes optional AI-powered tools - quick estimation from text descriptions, smart cost suggestions, and a BOQ chat assistant. These features require an API key from a provider of your choice (Anthropic, OpenAI, Google). AI is always opt-in: it only activates when you configure it, and you decide what data to send.')}
               </p>
             </div>
 
             {/* Footer */}
             <div className="px-6 py-4 border-t border-border-light flex items-center justify-between">
               <div className="flex items-center gap-3 text-2xs text-content-quaternary">
-                <a href="/api/source" target="_blank" rel="noopener noreferrer" className="hover:text-content-secondary transition-colors">AGPL-3.0</a>
-                <a href="https://OpenConstructionERP.com" target="_blank" rel="noopener noreferrer" className="hover:text-content-secondary transition-colors">OpenConstructionERP.com</a>
-                <a href="https://github.com/datadrivenconstruction/OpenConstructionERP" target="_blank" rel="noopener noreferrer" className="hover:text-content-secondary transition-colors">GitHub</a>
+                <span className="font-semibold text-content-tertiary">Kalman Labs</span>
+                <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer" className="hover:text-content-secondary transition-colors">{t('login.footer_privacy', { defaultValue: 'Privacy' })}</a>
+                <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="hover:text-content-secondary transition-colors">{t('login.footer_terms', { defaultValue: 'Terms' })}</a>
               </div>
               <Button variant="primary" size="sm" onClick={() => setShowInfo(false)}>
                 {t('about.close', 'Got it')}

@@ -1333,7 +1333,7 @@ export function SettingsPage() {
               to="/about"
               className="inline-flex items-center gap-1 text-xs text-content-tertiary hover:text-oe-blue transition-colors"
             >
-              {t('settings.about_link', { defaultValue: 'About OpenConstructionERP' })}
+              {t('settings.about_link', { defaultValue: 'About WIDESTATE OS' })}
               <ChevronRight size={11} />
             </Link>
           </div>
@@ -1710,7 +1710,7 @@ export function SettingsPage() {
               to="/about"
               className="inline-flex items-center gap-1 text-sm text-content-tertiary hover:text-oe-blue transition-colors"
             >
-              {t('settings.about_link', { defaultValue: 'About OpenConstructionERP' })}
+              {t('settings.about_link', { defaultValue: 'About WIDESTATE OS' })}
               <ChevronRight size={12} />
             </Link>
           </div>

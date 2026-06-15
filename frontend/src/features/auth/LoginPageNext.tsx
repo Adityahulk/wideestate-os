@@ -547,16 +547,8 @@ export function LoginPageNext() {
           {/* Copyright — left-bottom, sits below the hero content. */}
           <div className="relative mt-auto pt-10 text-[11px] text-content-tertiary/80 dark:text-white/40">
             © 2026{' '}
-            <a
-              href="https://www.linkedin.com/in/boikoartem/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-content-secondary hover:text-oe-blue transition-colors dark:text-white/70 dark:hover:text-oe-blue"
-            >
-              Artem Boiko
-            </a>{' '}
-            · OpenConstructionERP
-            · <a href="mailto:info@datadrivenconstruction.io" className="hover:text-content-secondary transition-colors">info@datadrivenconstruction.io</a>
+            <span className="font-medium text-content-secondary dark:text-white/70">Kalman Labs</span>{' '}
+            · WIDESTATE OS
           </div>
         </div>
 
@@ -568,10 +560,10 @@ export function LoginPageNext() {
               <div className="lg:hidden mb-6 flex flex-col items-center">
                 <Logo size="md" animate />
                 <span
-                  className="mt-2.5 text-xl font-extrabold tracking-[-0.02em] text-content-primary dark:text-white"
+                  className="mt-2.5 text-xl font-extrabold tracking-[-0.01em] text-content-primary dark:text-white"
                   style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
                 >
-                  Open<span className="text-oe-blue">Construction</span><span className="text-content-quaternary font-semibold">ERP</span>
+                  WIDESTATE <span className="text-content-quaternary font-bold">OS</span>
                 </span>
               </div>
 
@@ -579,10 +571,10 @@ export function LoginPageNext() {
               <div className="hidden lg:flex items-center gap-2.5 mb-7">
                 <Logo size="sm" animate />
                 <span
-                  className="text-[15px] font-extrabold tracking-[-0.02em] text-content-primary dark:text-white"
+                  className="text-[15px] font-extrabold tracking-[-0.01em] text-content-primary dark:text-white"
                   style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
                 >
-                  Open<span className="text-oe-blue">Construction</span><span className="text-content-quaternary font-semibold dark:text-white/50">ERP</span>
+                  WIDESTATE <span className="text-content-quaternary font-bold dark:text-white/50">OS</span>
                 </span>
               </div>
 

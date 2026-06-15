@@ -2,6 +2,12 @@
 
 This directory ships two container layouts. Both work, so pick the one that matches how you plan to run the app and then follow just that section.
 
+For the India-ready VPS production path, use the repo-root
+`docker-compose.india-prod.yml` stack and the runbook at
+`docs/deployment/INDIA_VPS_RUNBOOK.md`. That path uses the unified image,
+PostgreSQL 16, India defaults (`IN`, `INR`, `en-IN`), optional Qdrant/MinIO
+profiles, and a reverse proxy in front of port `8080`.
+
 ## Layout 1: one unified image
 
 This is the fastest way in. A single container runs FastAPI, and FastAPI serves the compiled React frontend itself. The app is PostgreSQL-only (SQLite support was removed in v6.6.0), so the container needs a `DATABASE_URL` pointing at a PostgreSQL server. The simplest path is the quickstart compose at the repo root, which starts this image together with PostgreSQL 16 in one command:

@@ -220,17 +220,17 @@ export default {
         /* Logo entrance — scale + glow ring */
         logoGlow: {
           '0%': {
-            boxShadow: '0 0 0 0 rgba(0, 113, 227, 0)',
+            boxShadow: '0 0 0 0 rgba(15, 17, 23, 0)',
             transform: 'scale(0.85)',
             opacity: '0',
           },
           '50%': {
-            boxShadow: '0 0 28px 8px rgba(0, 113, 227, 0.3)',
+            boxShadow: '0 8px 28px 2px rgba(15, 17, 23, 0.22)',
             transform: 'scale(1.05)',
             opacity: '1',
           },
           '100%': {
-            boxShadow: '0 8px 32px rgba(0, 113, 227, 0.15)',
+            boxShadow: '0 8px 28px rgba(15, 17, 23, 0.12)',
             transform: 'scale(1)',
             opacity: '1',
           },
@@ -280,8 +280,8 @@ export default {
 
         /* Global — pulse glow ring */
         pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(0, 113, 227, 0.2)' },
-          '50%': { boxShadow: '0 0 0 8px rgba(0, 113, 227, 0)' },
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(15, 17, 23, 0.18)' },
+          '50%': { boxShadow: '0 0 0 8px rgba(15, 17, 23, 0)' },
         },
 
         /* Global — gradient background shift */
@@ -299,8 +299,8 @@ export default {
 
         /* Quantities — pulsing border ring for uninstalled converters */
         pulseBorder: {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(0, 113, 227, 0.15)' },
-          '50%': { boxShadow: '0 0 0 4px rgba(0, 113, 227, 0.08)' },
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(15, 17, 23, 0.15)' },
+          '50%': { boxShadow: '0 0 0 4px rgba(15, 17, 23, 0.08)' },
         },
       },
     },

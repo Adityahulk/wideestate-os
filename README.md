@@ -755,6 +755,21 @@ Get productive in under 10 minutes:
 
 > <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-icons/eye-dark.svg"><img src="docs/readme-icons/eye-light.svg" width="14" align="center" alt=""></picture> **Prefer to see it first?** [▶ Watch the 12-minute walkthrough on YouTube](https://www.youtube.com/watch?v=X06cIaroAeI) - onboarding → BoQ → BIM → DWG → PDF → AI → dashboard.
 
+### Production VPS for Indian builders
+
+For a sellable India-ready deployment on a VPS or private cloud, use the
+dedicated Docker stack:
+
+```bash
+cp deploy/docker/.env.india-prod.example .env
+docker compose -f docker-compose.india-prod.yml --env-file .env up -d --build
+```
+
+It serves the unified FastAPI + React app on port `8080` with PostgreSQL 16,
+India defaults (`IN`, `INR`, `en-IN`), optional Qdrant vector search, optional
+S3-compatible storage, and health checks. Full server, TLS, backup, restore,
+and cloud notes live in [docs/deployment/INDIA_VPS_RUNBOOK.md](docs/deployment/INDIA_VPS_RUNBOOK.md).
+
 ### Easiest: download the desktop app (no Python, no setup)
 
 Download the installer for your operating system, run it, and OpenConstructionERP opens as a native desktop app. No Python, no pip, no Docker, and no database to set up. Everything runs locally on your machine.

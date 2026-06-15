@@ -30,6 +30,7 @@ import {
   Plus, Wrench, Palette, Loader2, Download, RotateCcw,
 } from 'lucide-react';
 import { APP_VERSION } from '@/shared/lib/version';
+import { BRAND } from '@/shared/lib/brand';
 import { apiPost, ApiError } from '@/shared/lib/api';
 import { copyToClipboard } from '@/shared/lib/browser';
 
@@ -61,8 +62,8 @@ const CACHE_KEY = 'oe_update_cache_v1';
 // banner again, but the user can hide it for the current tab/session.
 const DISMISS_KEY = 'oe_update_dismissed_version_session';
 
-const GITHUB_RELEASES_API =
-  'https://api.github.com/repos/datadrivenconstruction/OpenConstructionERP/releases/latest';
+/** Disabled for WIDESTATE OS — updates are distributed through Kalman Labs channels. */
+const GITHUB_RELEASES_API = '';
 
 interface ReleaseInfo {
   version: string;
@@ -227,6 +228,7 @@ export function useUpdateCheck(): ReleaseInfo | null {
         if (!cancelled) setRelease(cached.data);
         return;
       }
+      if (!GITHUB_RELEASES_API) return;
       try {
         const resp = await fetch(GITHUB_RELEASES_API);
         if (!resp.ok) return;
@@ -236,9 +238,7 @@ export function useUpdateCheck(): ReleaseInfo | null {
         const info: ReleaseInfo = {
           version: latest,
           notes: data.body ?? '',
-          url:
-            data.html_url ??
-            'https://github.com/datadrivenconstruction/openconstructionerp/releases',
+          url: data.html_url ?? '',
           publishedAt: data.published_at ?? '',
         };
         writeCache(info);
@@ -281,7 +281,9 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
       return;
     }
 
-    // 2. Cache miss → fetch from GitHub.
+    if (!GITHUB_RELEASES_API) return;
+
+    // 2. Cache miss → fetch release metadata (disabled when API URL is empty).
     try {
       const resp = await fetch(GITHUB_RELEASES_API);
       if (!resp.ok) return;
@@ -292,9 +294,7 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
       const info: ReleaseInfo = {
         version: latest,
         notes: data.body ?? '',
-        url:
-          data.html_url ??
-          'https://github.com/datadrivenconstruction/OpenConstructionERP/releases',
+        url: data.html_url ?? '',
         publishedAt: data.published_at ?? '',
       };
       writeCache(info);
@@ -340,11 +340,8 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
 
   return (
     <>
-      {/* Site-brand palette: oe-blue (#0071e3) with sky/cyan accents.
-          Entire card is a button — clicking anywhere opens the full-screen
-          modal with highlights + install commands. The sidebar stays narrow,
-          the details breathe. */}
-      <div className="mx-2 mb-2 relative rounded-lg border border-sky-400/60 dark:border-sky-500/40 bg-gradient-to-br from-sky-50 via-blue-50 to-cyan-50 dark:from-sky-950/50 dark:via-blue-950/40 dark:to-cyan-950/30 overflow-hidden animate-card-in shadow-md shadow-sky-500/15 ring-1 ring-sky-500/10 dark:ring-sky-400/10 hover:shadow-lg hover:shadow-sky-500/25 hover:ring-sky-500/30 transition-shadow">
+      {/* Compact sidebar card — opens full update modal on click. */}
+      <div className="mx-2 mb-2 relative rounded-lg border border-border bg-surface-secondary overflow-hidden animate-card-in shadow-sm hover:shadow-md transition-shadow">
         <button
           type="button"
           onClick={() => setShowFullModal(true)}
@@ -365,15 +362,11 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
           <div className="px-3 py-2.5">
             <div className="flex items-center gap-2">
               <div className="relative shrink-0">
-                <span
-                  className="absolute inset-0 rounded-md bg-sky-500/35 animate-ping"
-                  aria-hidden="true"
-                />
-                <div className="relative flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm shadow-blue-500/30">
+                <div className="relative flex h-6 w-6 items-center justify-center rounded-md bg-oe-blue text-content-inverse shadow-sm">
                   <Sparkles size={12} strokeWidth={2.5} />
                 </div>
               </div>
-              <span className="flex-1 text-[13px] font-bold text-blue-900 dark:text-sky-100 tabular-nums leading-tight break-words">
+              <span className="flex-1 text-[13px] font-bold text-content-primary tabular-nums leading-tight break-words">
                 v{CURRENT_VERSION} → v{release.version}
               </span>
               <span className="shrink-0 inline-flex items-center rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
@@ -381,7 +374,7 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
               </span>
             </div>
             {(relativeDate || (grouped && grouped.totalCount > 0)) && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pl-8 text-[11px] text-blue-700/75 dark:text-sky-300/65 tabular-nums">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pl-8 text-[11px] text-content-tertiary tabular-nums">
                 {relativeDate && <span>{relativeDate}</span>}
                 {grouped && grouped.totalCount > 0 && (
                   <>
@@ -396,7 +389,7 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
                 )}
               </div>
             )}
-            <div className="mt-2 flex items-center justify-end gap-1 text-[11px] font-semibold text-blue-600 dark:text-sky-300">
+            <div className="mt-2 flex items-center justify-end gap-1 text-[11px] font-semibold text-content-secondary">
               {t('update.details', { defaultValue: 'Details' })}
               <ExternalLink size={11} />
             </div>
@@ -406,7 +399,7 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
           <button
             onClick={handleDismiss}
             aria-label={t('common.dismiss', { defaultValue: 'Dismiss' })}
-            className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded text-sky-500/70 hover:text-blue-700 hover:bg-sky-500/20 dark:hover:bg-sky-400/20 transition-colors"
+            className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded text-content-quaternary hover:text-content-secondary hover:bg-surface-primary transition-colors"
           >
             <X size={11} />
           </button>
@@ -446,7 +439,7 @@ function HighlightGroup({
         <span className={`flex h-3 w-3 items-center justify-center rounded ${iconClass}`}>
           {icon}
         </span>
-        <span className="text-[9px] font-semibold uppercase tracking-wider text-blue-700/75 dark:text-sky-300/65">
+        <span className="text-[9px] font-semibold uppercase tracking-wider text-content-tertiary">
           {label}
         </span>
       </div>
@@ -454,13 +447,13 @@ function HighlightGroup({
         {items.map((line, i) => (
           <li
             key={i}
-            className="text-[10px] leading-snug text-blue-900/85 dark:text-sky-100/85 line-clamp-2"
+            className="text-[10px] leading-snug text-content-secondary line-clamp-2"
           >
             {line}
           </li>
         ))}
         {hiddenCount > 0 && (
-          <li className="text-[10px] italic text-blue-600/65 dark:text-sky-400/55">
+          <li className="text-[10px] italic text-content-tertiary">
             {t('update.more_count', {
               defaultValue: '+ {{count}} more',
               count: hiddenCount,
@@ -553,20 +546,16 @@ function UpdateFullModal({
 
   const methods: Array<{ key: string; title: string; subtitle: string; cmd: string }> = [
     {
-      key: 'pip',
-      title: t('update.method_pip', { defaultValue: 'pip / PyPI' }),
-      subtitle: t('update.method_pip_sub', { defaultValue: 'Recommended for Python installs' }),
-      cmd: 'pip install --upgrade openconstructionerp',
-    },
-    {
-      key: 'source',
-      title: t('update.method_source', { defaultValue: 'Source (git)' }),
-      subtitle: t('update.method_source_sub', {
-        defaultValue: 'For self-hosted installs from source',
+      key: 'support',
+      title: t('update.method_support', { defaultValue: 'Contact Kalman Labs' }),
+      subtitle: t('update.method_support_sub', {
+        defaultValue: 'Managed deployments receive updates through your administrator',
       }),
-      cmd: 'git pull && cd frontend && npm ci && npm run build && cd ../backend && pip install -e .',
+      cmd: `${BRAND.supportEmail} — ${BRAND.siteUrl}/contact`,
     },
   ];
+
+  const releaseNotesUrl = release.url?.startsWith('http') ? release.url : BRAND.docsUrl;
 
   // Portal to <body> so the modal escapes the Sidebar's stacking context.
   // AppLayout applies `translate-x-0` on the sidebar wrapper, which
@@ -586,11 +575,10 @@ function UpdateFullModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header — version + dismiss */}
-        <div className="relative px-6 py-5 bg-gradient-to-br from-sky-50 via-blue-50 to-cyan-50 dark:from-sky-950/50 dark:via-blue-950/40 dark:to-cyan-950/30 border-b border-border">
+        <div className="relative px-6 py-5 bg-surface-secondary border-b border-border">
           <div className="flex items-start gap-3">
             <div className="relative shrink-0">
-              <span className="absolute inset-0 rounded-xl bg-sky-500/30 animate-ping" aria-hidden="true" />
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-blue-500/40">
+              <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-oe-blue text-content-inverse shadow-sm">
                 <Sparkles size={20} strokeWidth={2.5} />
               </div>
             </div>
@@ -645,7 +633,7 @@ function UpdateFullModal({
                 {grouped.added.length > 0 && (
                   <HighlightGroup
                     icon={<Plus size={10} />}
-                    iconClass="text-sky-600 dark:text-sky-300 bg-sky-500/20"
+                    iconClass="text-content-secondary bg-surface-secondary"
                     label={t('update.group_new', { defaultValue: 'New' })}
                     items={grouped.added.slice(0, 6)}
                     hiddenCount={Math.max(0, grouped.added.length - 6)}
@@ -654,7 +642,7 @@ function UpdateFullModal({
                 {grouped.fixed.length > 0 && (
                   <HighlightGroup
                     icon={<Wrench size={10} />}
-                    iconClass="text-blue-600 dark:text-blue-300 bg-blue-500/20"
+                    iconClass="text-content-secondary bg-surface-secondary"
                     label={t('update.group_fixed', { defaultValue: 'Fixed' })}
                     items={grouped.fixed.slice(0, 6)}
                     hiddenCount={Math.max(0, grouped.fixed.length - 6)}
@@ -663,7 +651,7 @@ function UpdateFullModal({
                 {grouped.polished.length > 0 && (
                   <HighlightGroup
                     icon={<Palette size={10} />}
-                    iconClass="text-cyan-600 dark:text-cyan-300 bg-cyan-500/20"
+                    iconClass="text-content-secondary bg-surface-secondary"
                     label={t('update.group_polished', { defaultValue: 'Polished' })}
                     items={grouped.polished.slice(0, 6)}
                     hiddenCount={Math.max(0, grouped.polished.length - 6)}
@@ -677,7 +665,7 @@ function UpdateFullModal({
                           key={i}
                           className="flex items-start gap-2 text-sm leading-snug text-content-primary"
                         >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500/70" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-content-tertiary" />
                           <span>{line}</span>
                         </li>
                       ))}
@@ -694,7 +682,7 @@ function UpdateFullModal({
             <h3 className="text-xs font-semibold uppercase tracking-wider text-content-tertiary mb-3">
               {t('update.apply_now', { defaultValue: 'Apply update' })}
             </h3>
-            <div className="rounded-xl border border-sky-400/50 dark:border-sky-500/40 bg-gradient-to-br from-sky-50 to-blue-50 dark:from-sky-950/40 dark:to-blue-950/30 p-4">
+            <div className="rounded-xl border border-border bg-surface-secondary/50 p-4">
               {upgradeStatus === 'idle' && (
                 <div className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
@@ -713,7 +701,7 @@ function UpdateFullModal({
                   </div>
                   <button
                     onClick={handleApplyUpgrade}
-                    className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 px-3 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-500/30 transition-all"
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-oe-blue px-3 py-2 text-sm font-semibold text-content-inverse shadow-sm transition-all hover:opacity-90"
                   >
                     <Download size={14} />
                     {t('update.apply_now_button', { defaultValue: 'Apply update' })}
@@ -722,7 +710,7 @@ function UpdateFullModal({
               )}
               {upgradeStatus === 'running' && (
                 <div className="flex items-center gap-3">
-                  <Loader2 size={18} className="animate-spin text-sky-600 dark:text-sky-400" />
+                  <Loader2 size={18} className="animate-spin text-content-secondary" />
                   <div className="text-sm text-content-primary">
                     {t('update.running', {
                       defaultValue: 'Running pip install - this can take a minute on first download…',
@@ -799,7 +787,7 @@ function UpdateFullModal({
                     >
                       {copiedKey === m.key ? (
                         <>
-                          <Check size={11} className="text-sky-500" />
+                          <Check size={11} className="text-content-secondary" />
                           {t('common.copied', { defaultValue: 'Copied' })}
                         </>
                       ) : (
@@ -822,17 +810,17 @@ function UpdateFullModal({
         {/* Footer — release link + primary dismiss */}
         <div className="px-6 py-4 bg-surface-secondary/40 border-t border-border flex items-center justify-between gap-3">
           <a
-            href={release.url}
+            href={releaseNotesUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-sky-400 dark:hover:text-sky-300"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-content-secondary hover:text-content-primary"
           >
             {t('update.release_notes', { defaultValue: 'Release notes' })}
             <ExternalLink size={12} />
           </a>
           <button
             onClick={onClose}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-500/30 ring-1 ring-blue-500/20 transition-all"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-oe-blue px-4 py-2 text-sm font-semibold text-content-inverse shadow-sm transition-all hover:opacity-90"
           >
             {t('update.got_it', { defaultValue: 'Got it' })}
           </button>

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Search, ChevronDown, ChevronRight, LogOut, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, BookOpen, Loader2, Upload, HelpCircle, Mail, ExternalLink, Github, Sun, Moon, Monitor, Info, Globe } from 'lucide-react';
+import { Search, ChevronDown, ChevronRight, LogOut, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, BookOpen, Loader2, Upload, HelpCircle, Mail, ExternalLink, Sun, Moon, Monitor, Info, Globe } from 'lucide-react';
 import clsx from 'clsx';
 import { SUPPORTED_LANGUAGES, getLanguageByCode } from '../i18n';
 import { useAuthStore } from '@/stores/useAuthStore';
@@ -14,7 +14,6 @@ import { CountryFlag, PartnerLogoBadge } from '@/shared/ui';
 import { usePartnerPack } from '@/shared/hooks/usePartnerPack';
 import { NotificationBell } from '@/shared/ui/NotificationBell';
 import { apiGet } from '@/shared/lib/api';
-import { copyToClipboard } from '@/shared/lib/browser';
 import {
   exportErrorReport,
   getErrorCount,
@@ -25,9 +24,18 @@ import { APP_VERSION, APP_BUILD_FINGERPRINT } from '@/shared/lib/version';
 import { useToastStore } from '@/stores/useToastStore';
 import { useI18nReady } from '@/shared/lib/useI18nReady';
 import { isTauri, openAppInBrowser } from '@/shared/lib/desktop';
-import { SupportUsButton } from './SupportUsButton';
-import { SubscribeButton } from './SubscribeButton';
+import { BRAND } from '@/shared/lib/brand';
 import { getRouteIcon } from './routeIcons';
+
+function logDownloadFilename(kind: 'log' | 'report'): string {
+  return `widestate-os-${kind}-${new Date().toISOString().slice(0, 10)}.json`;
+}
+
+function openSupportEmail(subject: string, body: string) {
+  const safeBody =
+    body.length > 1500 ? `${body.slice(0, 1500)}\n\n_[truncated - attach the JSON log if needed]_` : body;
+  window.location.href = `mailto:${BRAND.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(safeBody)}`;
+}
 
 /**
  * Map the English page titles passed from App.tsx routes to i18n keys.
@@ -297,12 +305,7 @@ export function Header({ title, onMenuClick }: HeaderProps) {
           (Upload + Language + User). Each zone has internal `gap-1`,
           dividers between zones are 1px hairlines.
 
-          SubscribeButton lives in Zone 3 next to HelpMenu (sized to
-          match the Support pill — same h-8 icon-with-label format on
-          desktop, icon-only on mobile). It used to sit absolutely
-          centred across the header but that created awkward visual
-          tension with the project switcher on the left; planted next
-          to Support/Help, the two CTAs read as a coherent cluster. */}
+          Zone 3: notifications, bug report, and help. */}
       <div className="flex items-center gap-2 shrink-0">
         {/* ── Zone 2 (Search) ──────────────────────────────────────── */}
         <button
@@ -345,14 +348,8 @@ export function Header({ title, onMenuClick }: HeaderProps) {
         {/* Hairline divider between Zone 2 and Zone 3. */}
         <div className="hidden sm:block h-4 w-px bg-border-light/70" aria-hidden />
 
-        {/* ── Zone 3 (Notifications + Subscribe + Bug + Help) ──────
-            Order: NotificationBell · SupportUs · Subscribe · BugReport · Help.
-            The "ask the user for something" CTAs (Support / Subscribe) stay
-            adjacent; Bug + Help sit on the right edge so a user filing a
-            report doesn't have to scan past the marketing CTAs. */}
+        {/* ── Zone 3 (Notifications + Bug + Help) ───────────────── */}
         <NotificationBell />
-        <SupportUsButton />
-        <SubscribeButton />
         <BugReportMenu />
         <HelpMenu />
 
@@ -500,38 +497,10 @@ function BugReportMenu() {
     return () => window.removeEventListener('oe:open-bug-report', openMenu);
   }, []);
 
-  const handleGithub = () => {
-    setOpen(false);
-    const { url, body } = buildBugReportUrl(t);
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    void copyToClipboard(body).then((ok) => {
-      if (ok) {
-        addToast({
-          type: 'info',
-          title: t('app.report_bug_not_configured', { defaultValue: 'GitHub repo not configured' }),
-          message: t('app.report_bug_copied', { defaultValue: 'Report copied to clipboard' }),
-        });
-      } else {
-        addToast({
-          type: 'warning',
-          title: t('app.report_bug_not_configured', { defaultValue: 'GitHub repo not configured' }),
-        });
-      }
-    });
-  };
-
   const handleEmail = () => {
     setOpen(false);
     const { body, title } = buildBugReportUrl(t);
-    const subject = `OpenConstructionERP Issue - ${title}`;
-    // mailto bodies are also length-limited (~2000 chars in Chrome),
-    // so we trim aggressively. The downloaded log JSON is the long form.
-    const safeBody = body.length > 1500 ? `${body.slice(0, 1500)}\n\n_[truncated - attach the JSON log if needed]_` : body;
-    const href = `mailto:info@datadrivenconstruction.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(safeBody)}`;
-    window.location.href = href;
+    openSupportEmail(`${BRAND.product} Issue - ${title}`, body);
   };
 
   const handleFeedbackForm = () => {
@@ -541,7 +510,7 @@ function BugReportMenu() {
       const blobUrl = URL.createObjectURL(blob);
       const dl = document.createElement('a');
       dl.href = blobUrl;
-      dl.download = `openconstructionerp-log-${new Date().toISOString().slice(0, 10)}.json`;
+      dl.download = logDownloadFilename('log');
       dl.click();
       URL.revokeObjectURL(blobUrl);
     }
@@ -550,7 +519,7 @@ function BugReportMenu() {
       app_version: APP_VERSION,
       platform: navigator.userAgent.includes('Win') ? 'Windows' : navigator.userAgent.includes('Mac') ? 'macOS' : 'Linux',
     });
-    window.open(`https://openconstructionerp.com/contact.html?${params}`, '_blank');
+    window.open(`${BRAND.contactUrl}?${params}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleDownloadLog = () => {
@@ -559,7 +528,7 @@ function BugReportMenu() {
     const blobUrl = URL.createObjectURL(blob);
     const dl = document.createElement('a');
     dl.href = blobUrl;
-    dl.download = `openconstructionerp-log-${new Date().toISOString().slice(0, 10)}.json`;
+    dl.download = logDownloadFilename('log');
     dl.click();
     URL.revokeObjectURL(blobUrl);
     addToast({
@@ -570,7 +539,7 @@ function BugReportMenu() {
   };
 
   type Channel = {
-    icon: typeof Github;
+    icon: typeof Mail;
     iconColor: string;
     title: string;
     desc: string;
@@ -579,24 +548,17 @@ function BugReportMenu() {
 
   const channels: Channel[] = [
     {
-      icon: Github,
-      iconColor: 'text-content-primary',
-      title: t('bug.channel_github', { defaultValue: 'Open a GitHub issue' }),
-      desc: t('bug.channel_github_desc', { defaultValue: 'Pre-filled with the last error and environment. Public.' }),
-      onClick: handleGithub,
-    },
-    {
       icon: Mail,
-      iconColor: 'text-oe-blue',
-      title: t('bug.channel_email', { defaultValue: 'Email the team' }),
-      desc: t('bug.channel_email_desc', { defaultValue: 'Opens your mail client with the report attached.' }),
+      iconColor: 'text-content-primary',
+      title: t('bug.channel_email', { defaultValue: 'Email support' }),
+      desc: t('bug.channel_email_desc', { defaultValue: 'Opens your mail client with diagnostics pre-filled.' }),
       onClick: handleEmail,
     },
     {
       icon: MessageSquarePlus,
-      iconColor: 'text-emerald-500',
-      title: t('bug.channel_form', { defaultValue: 'Web feedback form' }),
-      desc: t('bug.channel_form_desc', { defaultValue: 'Richer fields and screenshots on openconstructionerp.com.' }),
+      iconColor: 'text-content-secondary',
+      title: t('bug.channel_form', { defaultValue: 'Contact form' }),
+      desc: t('bug.channel_form_desc', { defaultValue: 'Send a detailed report through the support portal.' }),
       onClick: handleFeedbackForm,
     },
     {
@@ -764,7 +726,7 @@ function HelpMenu() {
       const blobUrl = URL.createObjectURL(blob);
       const dl = document.createElement('a');
       dl.href = blobUrl;
-      dl.download = `openconstructionerp-log-${new Date().toISOString().slice(0, 10)}.json`;
+      dl.download = logDownloadFilename('log');
       dl.click();
       URL.revokeObjectURL(blobUrl);
     }
@@ -772,19 +734,16 @@ function HelpMenu() {
       feedback: 'true',
       app_version: APP_VERSION,
     });
-    window.open(`https://openconstructionerp.com/contact.html?${params}`, '_blank');
+    window.open(`${BRAND.contactUrl}?${params}`, '_blank', 'noopener,noreferrer');
   };
 
-  // Download the JSON error report and open the contact form pre-tagged
-  // as a Report Issue. Mirrors the pre-consolidation top-level Bug
-  // button + the Report Issue item in the legacy More popover.
   const handleReportIssue = () => {
     setOpen(false);
     const blob = exportErrorReport();
     const blobUrl = URL.createObjectURL(blob);
     const dl = document.createElement('a');
     dl.href = blobUrl;
-    dl.download = `openconstructionerp-report-${new Date().toISOString().slice(0, 10)}.json`;
+    dl.download = logDownloadFilename('report');
     dl.click();
     URL.revokeObjectURL(blobUrl);
     const params = new URLSearchParams({
@@ -792,32 +751,13 @@ function HelpMenu() {
       app_version: APP_VERSION,
       platform: navigator.userAgent.includes('Win') ? 'Windows' : navigator.userAgent.includes('Mac') ? 'macOS' : 'Linux',
     });
-    window.open(`https://openconstructionerp.com/contact.html?${params}`, '_blank');
+    window.open(`${BRAND.contactUrl}?${params}`, '_blank', 'noopener,noreferrer');
   };
 
-  // GitHub-issue with the last captured error pre-filled. Same flow as
-  // the pre-consolidation "Report a bug" item from the user menu.
   const handleReportBug = () => {
     setOpen(false);
-    const { url, body } = buildBugReportUrl(t);
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    void copyToClipboard(body).then((ok) => {
-      if (ok) {
-        addToast({
-          type: 'info',
-          title: t('app.report_bug_not_configured', { defaultValue: 'Bug reporting is not configured' }),
-          message: t('app.report_bug_copied', { defaultValue: 'Report contents copied to clipboard' }),
-        });
-      } else {
-        addToast({
-          type: 'warning',
-          title: t('app.report_bug_not_configured', { defaultValue: 'Bug reporting is not configured' }),
-        });
-      }
-    });
+    const { body, title } = buildBugReportUrl(t);
+    openSupportEmail(`${BRAND.product} Bug - ${title}`, body);
   };
 
   return (
@@ -843,11 +783,9 @@ function HelpMenu() {
           role="menu"
           className="absolute right-0 top-full mt-1.5 w-60 rounded-xl border border-border-light bg-surface-elevated shadow-lg animate-scale-in py-1 z-40"
         >
-          {/* External resources. Documentation points at the official docs
-              site so users land on the maintained guides, not the raw repo. */}
           <a
             role="menuitem"
-            href="https://openconstructionerp.com/docs"
+            href={BRAND.docsUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
@@ -855,18 +793,6 @@ function HelpMenu() {
           >
             <BookOpen size={14} className="text-content-tertiary shrink-0" />
             <span className="flex-1">{t('nav.docs', { defaultValue: 'Documentation' })}</span>
-            <ExternalLink size={11} className="text-content-quaternary shrink-0" />
-          </a>
-          <a
-            role="menuitem"
-            href="https://github.com/datadrivenconstruction/OpenConstructionERP"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-content-primary hover:bg-surface-secondary transition-colors"
-          >
-            <Github size={14} className="text-content-tertiary shrink-0" />
-            <span className="flex-1">{t('nav.github', { defaultValue: 'GitHub repository' })}</span>
             <ExternalLink size={11} className="text-content-quaternary shrink-0" />
           </a>
 
@@ -932,12 +858,12 @@ function HelpMenu() {
           </button>
           <a
             role="menuitem"
-            href="mailto:info@datadrivenconstruction.io?subject=OpenConstructionERP%20Issue%20Report"
+            href={`mailto:${BRAND.supportEmail}?subject=${encodeURIComponent(`${BRAND.product} Support`)}`}
             onClick={() => setOpen(false)}
             className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-content-primary hover:bg-surface-secondary transition-colors"
           >
             <Mail size={14} className="text-content-tertiary shrink-0" />
-            <span>{t('header.email_issues', { defaultValue: 'Email the team' })}</span>
+            <span>{t('header.email_issues', { defaultValue: 'Email support' })}</span>
           </a>
         </div>
       )}
@@ -1025,9 +951,7 @@ function LanguageSwitcher({
 
 /* ── User Menu ─────────────────────────────────────────────────────────── */
 
-/** GitHub repo slug for "Report a bug". Empty string = clipboard fallback. */
-const GITHUB_REPO = 'datadrivenconstruction/OpenConstructionERP';
-/** Hard ceiling for the GitHub issue body inside a URL. ~8KB is safe across browsers. */
+/** Hard ceiling for mailto bodies. ~8KB is safe across browsers. */
 const MAX_BODY_BYTES = 7800;
 
 /**
@@ -1194,11 +1118,7 @@ function buildBugReportUrl(
     defaultValue: '[{{component}}] Bug report from in-app menu',
     component,
   });
-  const encodedTitle = encodeURIComponent(title);
-  const url = GITHUB_REPO
-    ? `https://github.com/${GITHUB_REPO}/issues/new?title=${encodedTitle}&body=${encoded}`
-    : '';
-  return { url, body: safeBody, title };
+  return { url: '', body: safeBody, title };
 }
 
 function UserMenu() {

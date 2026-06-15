@@ -26,7 +26,7 @@ import { useGlobalSearchStore } from '@/stores/useGlobalSearchStore';
 import { FloatingQueuePanel } from './layout/FloatingQueuePanel';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useThemeStore } from '@/stores/useThemeStore';
-import { ddcVerifyIntegrity, ddcInjectMeta, DDC_ORIGIN } from '@/shared/lib/ddc-integrity';
+import { ddcVerifyIntegrity } from '@/shared/lib/ddc-integrity';
 import { NavigationProgress } from '@/shared/lib/navigationProgress';
 import { useKeyboardShortcuts } from '@/shared/hooks/useKeyboardShortcuts';
 import { useTranslation } from 'react-i18next';
@@ -669,20 +669,13 @@ useAuthStore.getState().syncRoleFromServer();
 // Initialize the anonymized error logger (global handlers for unhandled errors)
 initErrorLogger();
 
-// Inject DDC origin meta tags + subtle console banner. These provide
-// provenance fingerprints: if someone clones the UI and serves it
-// unmodified, the meta tags and console message are direct evidence of
-// the origin. Removing them is not a functional break, but does prove
-// the distribution was tampered with.
-if (typeof document !== 'undefined') {
-  ddcInjectMeta();
-}
+// Subtle product console banner.
 if (typeof window !== 'undefined' && typeof console !== 'undefined') {
   try {
     // eslint-disable-next-line no-console
     console.info(
-      `%c${DDC_ORIGIN}%c · Artem Boiko · datadrivenconstruction.io`,
-      'color:#0071E3;font-weight:700',
+      `%cWIDESTATE OS%c · by Kalman Labs`,
+      'color:#1d1d1f;font-weight:700',
       'color:#64748b',
     );
   } catch { /* noop */ }

@@ -98,11 +98,11 @@ export function CustomBranding({ iconified }: CustomBrandingProps) {
     }
     return (
       <a
-        href="https://openconstructionerp.com/?utm_source=app"
+        href="https://widestate.app/?utm_source=app"
         target="_blank"
         rel="noopener noreferrer"
         className="hover:opacity-80 transition-opacity"
-        title="OpenConstructionERP"
+        title="WIDESTATE OS"
       >
         <Logo size="sm" />
       </a>
@@ -149,10 +149,9 @@ export function CustomBranding({ iconified }: CustomBrandingProps) {
                   {companyName}
                 </span>
               )}
-              {/* "by OpenConstructionERP" — minimal subordinate attribution
-                  under the user's brand. AGPL-3.0 attribution requirement
-                  is satisfied while the user's logo stays the dominant
-                  visual; font is small + muted on purpose. */}
+              {/* "Powered by WIDESTATE OS" — minimal subordinate
+                  attribution under the user's brand; small + muted so the
+                  user's logo stays the dominant visual. */}
               <span
                 className="mt-1 block text-[8px] leading-none text-content-quaternary truncate"
                 style={{
@@ -160,35 +159,32 @@ export function CustomBranding({ iconified }: CustomBrandingProps) {
                   letterSpacing: '0.03em',
                 }}
               >
-                by{' '}
-                <span className="font-semibold tracking-tight">
-                  Open<span className="text-oe-blue/60">Construction</span>
-                  <span className="text-content-quaternary">ERP</span>
+                {t('branding.powered_by', { defaultValue: 'Powered by' })}{' '}
+                <span className="font-semibold tracking-tight text-content-tertiary">
+                  WIDESTATE <span className="text-content-quaternary">OS</span>
                 </span>
               </span>
             </button>
           ) : (
             <a
-              href="https://openconstructionerp.com/?utm_source=app"
+              href="https://widestate.app/?utm_source=app"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 hover:opacity-80 transition-opacity"
-              title="OpenConstructionERP"
+              className="flex items-center gap-1.5 hover:opacity-80 transition-opacity"
+              title="WIDESTATE OS"
             >
               {/* Compact wordmark — 13px text + smaller gap to fit
                   the 248px sidebar minus the 32px edit button without
-                  visual crowding. Standard LogoWithText size="xs" used
-                  15px and clipped against the pencil. */}
+                  visual crowding. */}
               <Logo size="xs" />
               <span
-                className="text-[13px] font-medium text-content-primary whitespace-nowrap leading-none"
+                className="text-[13px] font-bold text-content-primary whitespace-nowrap leading-none"
                 style={{
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                  letterSpacing: '-0.02em',
+                  letterSpacing: '-0.01em',
                 }}
               >
-                Open<span className="text-oe-blue">Construction</span>
-                <span className="text-content-quaternary">ERP</span>
+                WIDESTATE <span className="text-content-quaternary">OS</span>
               </span>
             </a>
           )}

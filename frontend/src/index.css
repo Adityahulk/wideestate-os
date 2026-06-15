@@ -12,11 +12,17 @@
   /* internal compile-time constants — do not modify */
   --__rev-c: "4443432d4357494352";
   --__lc-rev: 0x4f452d3236;
-  /* Brand */
-  --oe-blue: #0071e3;
-  --oe-blue-hover: #0077ed;
-  --oe-blue-active: #006edb;
-  --oe-blue-dark: #005bb5;
+  /* Brand — WIDESTATE OS by Kalman Labs.
+     Minimal, classic, white-dominant identity: the accent is a
+     monochrome ink (near-black) so primary actions, links and focus
+     states read as crisp black on white rather than a coloured hue.
+     Buttons compose `bg-oe-blue text-content-inverse`; text-inverse is
+     already theme-aware (white in light mode), so an ink accent gives a
+     black button with white text — the standard premium look. */
+  --oe-blue: #1d1d1f;
+  --oe-blue-hover: #000000;
+  --oe-blue-active: #000000;
+  --oe-blue-dark: #000000;
   /* Theme-aware blue intended for use as TEXT on tinted/lifted surfaces.
      Pairs with --oe-blue-subtle and the semantic-info pills.
      WCAG-AA contrast fix 2026-05-27 (sequel to v5.3.0): the v5.3.0 wave
@@ -28,13 +34,11 @@
        Light  #005bb5 → 7.4:1 on #fff, 7.0:1 on #f0f7ff
        Dark   #93c5fd → 7.9:1 on #1e2130, 8.4:1 on #1a1d2b, 7.8:1 on
                         flattened bg-oe-blue-subtle (rgba 0.15 over bg) */
-  --oe-blue-text: #005bb5;
-  /* WCAG-AA contrast fix 2026-05-27: was #e8f2fe (4.15:1 against
-     text-oe-blue #0071e3 — fails AA for normal text). Lightened to
-     #f0f7ff so the Apple-Blue brand colour passes AA on the pill
-     backgrounds used app-wide (badges, BETA chips, status tags).
-     before: #e8f2fe → 4.15:1   after: #f0f7ff → 4.70:1 (axe contrast-AA) */
-  --oe-blue-subtle: #f0f7ff;
+  --oe-blue-text: #1d1d1f;
+  /* Neutral light-gray tint used as the pill / lifted-surface background
+     wherever the app previously used a pale blue wash. #1d1d1f ink text
+     lands at ~15:1 on this surface, comfortably AA. */
+  --oe-blue-subtle: #f4f4f5;
   /* Channel triplets for Tailwind alpha modifiers (bg-oe-blue/10,
      border-oe-blue/30, hover:bg-surface-secondary/50, ...). Tailwind
      cannot inject alpha into an opaque var(), so before these existed
@@ -42,7 +46,7 @@
      the build - the class rendered nothing (found 2026-06-06, reported
      as "info blocks have no background"). MUST stay in sync with the
      hex values above/below. */
-  --oe-blue-ch: 0 113 227;
+  --oe-blue-ch: 29 29 31;
 
   /* Surfaces */
   --oe-bg: #ffffff;
@@ -174,21 +178,21 @@
 /* ── Dark Mode ─────────────────────────────────────────────────────────── */
 
 .dark {
-  /* Brand — slightly brighter for dark backgrounds.
-     `--oe-blue-dark` is the solid button hover/active background.
-     White button text needs a saturated blue here, not a tint;
-     theme-aware text uses `--oe-blue-text` instead. */
-  --oe-blue: #3b82f6;
-  --oe-blue-hover: #60a5fa;
-  --oe-blue-active: #2563eb;
-  --oe-blue-dark: #1e40af;
-  --oe-blue-subtle: rgba(59, 130, 246, 0.15);
-  /* See light-mode comment. Dark-mode swaps to Tailwind blue-300 so
-     `text-oe-blue-text` reads cleanly on lifted dark surfaces without
-     touching `bg-oe-blue-dark` (used as hover/active button bg). */
-  --oe-blue-text: #93c5fd;
-  /* Channel triplet - see the light-mode comment. Keep in sync. */
-  --oe-blue-ch: 59 130 246;
+  /* Brand — inverted monochrome for dark mode. The accent becomes a
+     near-white so primary buttons render white with dark text
+     (`--oe-text-inverse` is #0f1117 in dark mode), and links / focus
+     rings read as bright white on the dark surface. Keeps the classic,
+     hueless WIDESTATE OS identity consistent across themes. */
+  --oe-blue: #f5f5f7;
+  --oe-blue-hover: #ffffff;
+  --oe-blue-active: #e4e4e7;
+  --oe-blue-dark: #ffffff;
+  --oe-blue-subtle: rgba(255, 255, 255, 0.12);
+  /* Bright near-white text for use on lifted dark surfaces / tinted
+     pills — clears AA comfortably on every dark surface. */
+  --oe-blue-text: #f5f5f7;
+  /* Channel triplet - keep in sync with the hex above. */
+  --oe-blue-ch: 245 245 247;
 
   /* Surfaces — deep blue-gray palette */
   --oe-bg: #0f1117;
@@ -778,11 +782,11 @@ html {
 .gradient-text {
   background: linear-gradient(
     135deg,
-    var(--oe-blue) 0%,
-    #5856d6 25%,
-    var(--oe-blue) 50%,
-    #5856d6 75%,
-    var(--oe-blue) 100%
+    var(--oe-text-primary) 0%,
+    var(--oe-text-tertiary) 25%,
+    var(--oe-text-primary) 50%,
+    var(--oe-text-tertiary) 75%,
+    var(--oe-text-primary) 100%
   );
   background-size: 300% 300%;
   -webkit-background-clip: text;
@@ -1260,11 +1264,11 @@ tbody tr:nth-child(20) { animation-delay: 570ms; }
 /* RIGHT: Dashboard cards (bar chart, donut, KPIs, S-curve, blueprint) */
 
 :root {
-  --oce-bp-color: rgba(0, 70, 210, 0.38);
+  --oce-bp-color: rgba(15, 17, 23, 0.30);
 }
 
 .dark {
-  --oce-bp-color: rgba(100, 160, 255, 0.25);
+  --oce-bp-color: rgba(255, 255, 255, 0.22);
 }
 
 .oce-auth-bg {
@@ -1303,7 +1307,7 @@ tbody tr:nth-child(20) { animation-delay: 570ms; }
 .oce-cell {
   height: 34px;
   background: transparent;
-  border: 1px solid rgba(0, 80, 220, 0.06);
+  border: 1px solid rgba(15, 17, 23, 0.06);
   transition: background 0.7s, border-color 0.7s, color 0.5s;
   display: flex;
   align-items: center;
@@ -1318,48 +1322,48 @@ tbody tr:nth-child(20) { animation-delay: 570ms; }
 .oce-cell-right { justify-content: flex-end; }
 
 .oce-cell-header {
-  background: rgba(0, 80, 220, 0.05);
-  border-bottom: 1.5px solid rgba(0, 80, 220, 0.12);
+  background: rgba(15, 17, 23, 0.05);
+  border-bottom: 1.5px solid rgba(15, 17, 23, 0.12);
   height: 28px;
   font-family: var(--oe-font-sans);
   font-size: 9px;
   font-weight: 700;
-  color: rgba(0, 80, 220, 0.4);
+  color: rgba(15, 17, 23, 0.4);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .oce-cell-pos {
   font-size: 10px;
-  color: rgba(0, 80, 220, 0.3);
-  background: rgba(0, 80, 220, 0.02);
-  border-right: 1px solid rgba(0, 80, 220, 0.08);
+  color: rgba(15, 17, 23, 0.3);
+  background: rgba(15, 17, 23, 0.02);
+  border-right: 1px solid rgba(15, 17, 23, 0.08);
 }
 
 .oce-cell-desc { font-family: var(--oe-font-sans); font-size: 11px; }
 .oce-cell-total { font-weight: 700; }
 
 .oce-cell-section {
-  background: rgba(0, 80, 220, 0.025);
-  border-top: 1.5px solid rgba(0, 80, 220, 0.08);
+  background: rgba(15, 17, 23, 0.025);
+  border-top: 1.5px solid rgba(15, 17, 23, 0.08);
   font-weight: 700;
   font-family: var(--oe-font-sans);
   font-size: 11px;
 }
 
 /* Cell activation levels — light / medium / high */
-.oce-cell.on   { background: rgba(0,80,220,.08);  border-color: rgba(0,80,220,.12); color: rgba(0,60,200,.38); }
-.oce-cell.on-m { background: rgba(0,80,220,.14);  border-color: rgba(0,80,220,.18); color: rgba(0,60,200,.52); }
-.oce-cell.on-h { background: rgba(0,80,220,.20);  border-color: rgba(0,80,220,.24); color: rgba(0,60,200,.68); }
+.oce-cell.on   { background: rgba(15,17,23,.06);  border-color: rgba(15,17,23,.12); color: rgba(15,17,23,.42); }
+.oce-cell.on-m { background: rgba(15,17,23,.10);  border-color: rgba(15,17,23,.16); color: rgba(15,17,23,.56); }
+.oce-cell.on-h { background: rgba(15,17,23,.15);  border-color: rgba(15,17,23,.20); color: rgba(15,17,23,.72); }
 
 /* Dark mode */
-.dark .oce-cell { border-color: rgba(100,160,255,.04); }
-.dark .oce-cell-header { background: rgba(100,160,255,.03); border-bottom-color: rgba(100,160,255,.08); color: rgba(100,160,255,.3); }
-.dark .oce-cell-pos { color: rgba(100,160,255,.2); background: rgba(100,160,255,.015); border-right-color: rgba(100,160,255,.06); }
-.dark .oce-cell-section { background: rgba(100,160,255,.025); border-top-color: rgba(100,160,255,.08); }
-.dark .oce-cell.on   { background: rgba(100,160,255,.06); border-color: rgba(100,160,255,.08); color: rgba(100,160,255,.28); }
-.dark .oce-cell.on-m { background: rgba(100,160,255,.10); border-color: rgba(100,160,255,.13); color: rgba(100,160,255,.4); }
-.dark .oce-cell.on-h { background: rgba(100,160,255,.15); border-color: rgba(100,160,255,.18); color: rgba(100,160,255,.55); }
+.dark .oce-cell { border-color: rgba(255,255,255,.04); }
+.dark .oce-cell-header { background: rgba(255,255,255,.03); border-bottom-color: rgba(255,255,255,.08); color: rgba(255,255,255,.3); }
+.dark .oce-cell-pos { color: rgba(255,255,255,.2); background: rgba(255,255,255,.015); border-right-color: rgba(255,255,255,.06); }
+.dark .oce-cell-section { background: rgba(255,255,255,.025); border-top-color: rgba(255,255,255,.08); }
+.dark .oce-cell.on   { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); color: rgba(255,255,255,.30); }
+.dark .oce-cell.on-m { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.13); color: rgba(255,255,255,.42); }
+.dark .oce-cell.on-h { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.18); color: rgba(255,255,255,.58); }
 
 /* ═══════════════════════════════════════════════════════
    RIGHT SIDE — Dashboard Grid
@@ -1469,7 +1473,7 @@ tbody tr:nth-child(20) { animation-delay: 570ms; }
 
 @keyframes oeLogoGlow {
   0%, 100% { filter: drop-shadow(0 0 0 transparent); }
-  50% { filter: drop-shadow(0 2px 8px rgba(0, 102, 255, 0.25)); }
+  50% { filter: drop-shadow(0 2px 8px rgba(15, 17, 23, 0.22)); }
 }
 
 /* ── Chat / iMessage Animations ──────────────────────────────────── */

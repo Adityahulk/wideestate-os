@@ -2,28 +2,18 @@
   <metadata>
     <rdf:RDF>
       <rdf:Description rdf:about="">
-        <dc:title>OpenConstructionERP</dc:title>
-        <dc:creator>Artem Boiko · Data Driven Construction</dc:creator>
-        <dc:source>https://datadrivenconstruction.io</dc:source>
-        <dc:identifier>urn:ddc:oce:cwicr:2026</dc:identifier>
-        <dc:rights>AGPL-3.0-or-later · DDC-CWICR-OE-2026</dc:rights>
+        <dc:title>WIDESTATE OS</dc:title>
+        <dc:creator>Kalman Labs</dc:creator>
       </rdf:Description>
     </rdf:RDF>
   </metadata>
   <defs>
     <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0066ff"/>
-      <stop offset="100%" stop-color="#5856d6"/>
+      <stop offset="0%" stop-color="#2b2b30"/>
+      <stop offset="100%" stop-color="#0a0a0c"/>
     </linearGradient>
   </defs>
-  <!-- Background -->
-  <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#lg)"/>
-  <!-- Bar 1 (short) -->
-  <rect x="102" y="296" width="42" height="114" rx="6" fill="#fff" opacity=".85"/>
-  <!-- Bar 2 (medium) -->
-  <rect x="162" y="233" width="42" height="177" rx="6" fill="#fff" opacity=".95"/>
-  <!-- Bar 3 (tall) -->
-  <rect x="222" y="176" width="42" height="234" rx="6" fill="#fff" opacity=".85"/>
-  <!-- Building body -->
-  <rect x="282" y="150" width="128" height="260" rx="8" fill="#fff" opacity=".9"/>
+  <rect x="32" y="32" width="448" height="448" rx="116" fill="url(#lg)"/>
+  <polyline points="146,176 210,338 256,250 302,338 366,176" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="170" y1="372" x2="342" y2="372" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity=".45"/>
 </svg>

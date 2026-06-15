@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>OpenConstructionERP</title>
+  <title>WIDESTATE OS</title>
   <style>
     :root {
-      --brand-blue: #0066ff;
-      --brand-violet: #5856d6;
+      --brand-blue: #1d1d1f;
+      --brand-violet: #0a0a0c;
       --text: #1d1d1f;
       --muted: #6e6e73;
       --error: #d70015;
       --done: #1a8f3c;
-      --line: #e3e8f0;
+      --line: #e6e6e9;
     }
 
     * {
@@ -29,7 +29,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
-      background: radial-gradient(140% 120% at 50% 0%, #ffffff 0%, #f4f7fc 45%, #eaf1fb 100%);
+      background: radial-gradient(140% 120% at 50% 0%, #ffffff 0%, #fafafa 45%, #f4f4f5 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -55,7 +55,7 @@
       width: 84px;
       height: 84px;
       display: block;
-      filter: drop-shadow(0 10px 28px rgba(0, 102, 255, 0.22));
+      filter: drop-shadow(0 10px 28px rgba(15, 17, 23, 0.22));
       animation: float 4.5s ease-in-out infinite;
     }
 
@@ -113,7 +113,7 @@
 
     .step.active {
       color: var(--text);
-      background: rgba(0, 102, 255, 0.06);
+      background: rgba(15, 17, 23, 0.05);
       font-weight: 500;
     }
 
@@ -144,9 +144,9 @@
       height: 16px;
       border-radius: 50%;
       background: transparent;
-      border: 2px solid rgba(0, 102, 255, 0.2);
+      border: 2px solid rgba(15, 17, 23, 0.15);
       border-top-color: var(--brand-blue);
-      border-right-color: var(--brand-violet);
+      border-right-color: var(--muted);
       animation: spin 0.9s linear infinite;
     }
 
@@ -258,11 +258,11 @@
       border-color: transparent;
       background: linear-gradient(135deg, var(--brand-blue), var(--brand-violet));
       color: #fff;
-      box-shadow: 0 8px 22px rgba(0, 102, 255, 0.22);
+      box-shadow: 0 8px 22px rgba(15, 17, 23, 0.22);
     }
 
     .choice-btn.primary small { color: rgba(255, 255, 255, 0.85); }
-    .choice-btn.primary:hover { box-shadow: 0 10px 26px rgba(0, 102, 255, 0.3); }
+    .choice-btn.primary:hover { box-shadow: 0 10px 26px rgba(15, 17, 23, 0.3); }
 
     .choice-note {
       margin-top: 14px;
@@ -278,29 +278,20 @@
 </head>
 <body>
   <main class="stage">
-    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="OpenConstructionERP logo">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="WIDESTATE OS logo">
       <defs>
         <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0066ff"/>
-          <stop offset="100%" stop-color="#5856d6"/>
+          <stop offset="0%" stop-color="#2b2b30"/>
+          <stop offset="100%" stop-color="#0a0a0c"/>
         </linearGradient>
       </defs>
-      <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#lg)"/>
-      <rect x="102" y="296" width="42" height="114" rx="6" fill="#fff" opacity=".85"/>
-      <rect x="162" y="233" width="42" height="177" rx="6" fill="#fff" opacity=".95"/>
-      <rect x="222" y="176" width="42" height="234" rx="6" fill="#fff" opacity=".85"/>
-      <rect x="282" y="150" width="128" height="260" rx="8" fill="#fff" opacity=".9"/>
-      <rect x="304" y="182" width="26" height="28" rx="4" fill="url(#lg)" opacity=".5"/>
-      <rect x="362" y="182" width="26" height="28" rx="4" fill="url(#lg)" opacity=".5"/>
-      <rect x="304" y="226" width="26" height="28" rx="4" fill="url(#lg)" opacity=".5"/>
-      <rect x="362" y="226" width="26" height="28" rx="4" fill="url(#lg)" opacity=".5"/>
-      <rect x="304" y="272" width="26" height="28" rx="4" fill="url(#lg)" opacity=".45"/>
-      <rect x="362" y="272" width="26" height="28" rx="4" fill="url(#lg)" opacity=".45"/>
-      <rect x="329" y="328" width="34" height="82" rx="4" fill="url(#lg)" opacity=".55"/>
+      <rect x="32" y="32" width="448" height="448" rx="116" fill="url(#lg)"/>
+      <polyline points="146,176 210,338 256,250 302,338 366,176" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="170" y1="372" x2="342" y2="372" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity=".45"/>
     </svg>
 
-    <h1 class="product">OpenConstructionERP</h1>
-    <p class="subtitle">by DataDrivenConstruction</p>
+    <h1 class="product">WIDESTATE <span style="color:var(--muted);font-weight:600;">OS</span></h1>
+    <p class="subtitle">by Kalman Labs</p>
 
     <p class="status" id="status">Starting the application</p>
 
@@ -312,7 +303,7 @@
 
     <!-- One-time launch choice: app window (default) or normal web browser. -->
     <section class="choice" id="choice" aria-live="polite">
-      <h2>How would you like to open OpenConstructionERP?</h2>
+      <h2>How would you like to open WIDESTATE OS?</h2>
       <p>You can use it as its own app window, or open it in the web browser you already use. You can switch any time later.</p>
       <div class="choice-buttons">
         <button class="choice-btn primary" id="choice-app" type="button">
@@ -551,7 +542,7 @@
       var btn = document.getElementById('copybtn');
       if (btn) {
         btn.addEventListener('click', function () {
-          var parts = ['OpenConstructionERP startup diagnostics'];
+          var parts = ['WIDESTATE OS startup diagnostics'];
           if (LOG_PATH) { parts.push('Log file: ' + LOG_PATH); }
           for (var i = 0; i < STEPS.length; i++) {
             var id = STEPS[i].id;
